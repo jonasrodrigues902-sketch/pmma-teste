@@ -1,244 +1,642 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071a31">
-<title>Banco PMMA 2026 — Teste GitHub Pages</title>
+<meta id="metaDescription" name="description" content="">
+<title>Simulado PMMA</title>
 <style>
-:root{color-scheme:dark;--bg:#061426;--bg2:#0a1d35;--surface:rgba(13,35,62,.94);--solid:#0d2542;--solid2:#153553;--text:#f4f8ff;--muted:#afbed1;--line:rgba(157,199,255,.16);--blue:#4da3ff;--blue2:#a9d4ff;--green:#55d68b;--red:#ff807d;--shadow:0 24px 70px rgba(0,0,0,.34);--font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-html[data-theme="light"]{color-scheme:light;--bg:#f3f7fc;--bg2:#e8f1fb;--surface:rgba(255,255,255,.96);--solid:#fff;--solid2:#edf5fd;--text:#12263d;--muted:#5a6f86;--line:rgba(35,93,151,.16);--blue:#176fce;--blue2:#0e5cae;--green:#167a43;--red:#a73232;--shadow:0 22px 65px rgba(24,61,101,.13)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;font-family:var(--font);color:var(--text);background:radial-gradient(circle at 12% 5%,rgba(77,163,255,.16),transparent 29rem),linear-gradient(160deg,var(--bg),var(--bg2));line-height:1.55}button,select{font:inherit;color:inherit}.topbar{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(16px)}.topbar-inner{width:min(100% - 24px,1200px);height:66px;margin:auto;display:flex;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue2),var(--blue));color:#061426;font-weight:1000}.brand strong{display:block;font-size:.88rem;letter-spacing:.06em}.brand small{display:block;color:var(--muted)}.top-actions{margin-left:auto;display:flex;gap:8px}.icon-btn,.small-btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;cursor:pointer;font-weight:850}.icon-btn{width:41px;height:41px}.small-btn{padding:9px 12px}.icon-btn:hover,.small-btn:hover{border-color:var(--blue)}main{width:min(100% - 24px,1200px);margin:22px auto 80px}.panel{border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}.hero{padding:clamp(22px,4vw,42px)}.eyebrow{color:var(--blue2);font-size:.72rem;font-weight:950;letter-spacing:.14em;text-transform:uppercase}.hero h1{margin:10px 0 9px;font-size:clamp(2rem,5vw,4.1rem);line-height:1;letter-spacing:-.045em}.hero h1 span{color:var(--blue)}.hero p{margin:0;color:var(--muted);max-width:900px}.test-note{margin-top:14px;padding:12px 14px;border:1px dashed rgba(77,163,255,.45);border-radius:13px;background:rgba(77,163,255,.07);color:var(--muted);font-size:.88rem}.dashboard{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--solid)}.metric span{display:block;color:var(--muted);font-size:.78rem}.metric strong{display:block;margin-top:4px;font-size:1.55rem;color:var(--blue2)}.discipline-grid{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}.discipline-card{padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--solid2)}.discipline-card strong{font-size:.9rem}.discipline-card span{display:block;margin-top:5px;color:var(--blue2);font-weight:900}.discipline-card small{display:block;margin-top:3px;color:var(--muted)}
-.builder{margin-top:18px;padding:22px}.section-head{display:flex;justify-content:space-between;gap:14px;align-items:end;margin-bottom:14px}.section-head h2{margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:.9rem}.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.field label{display:block;margin-bottom:5px;color:var(--muted);font-size:.76rem;font-weight:850;text-transform:uppercase;letter-spacing:.06em}.field select{width:100%;min-height:43px;padding:0 11px;border:1px solid var(--line);border-radius:11px;background:var(--solid2)}.builder-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:15px}.primary-btn{border:0;border-radius:12px;min-height:45px;padding:0 18px;background:linear-gradient(135deg,var(--blue2),var(--blue));color:#061426;font-weight:1000;cursor:pointer}.secondary-btn{border:1px solid var(--line);border-radius:12px;min-height:45px;padding:0 16px;background:var(--solid2);font-weight:900;cursor:pointer}.secondary-btn:hover{border-color:var(--blue)}.available{margin-left:auto;color:var(--muted);font-size:.85rem}.available b{color:var(--blue2)}
-.view-tabs{margin-top:18px;padding:8px;display:flex;gap:8px;flex-wrap:wrap}.view-tab{flex:1;min-width:150px;border:1px solid var(--line);border-radius:13px;min-height:44px;background:var(--solid2);font-weight:950;cursor:pointer}.view-tab.active{border-color:var(--blue);background:rgba(77,163,255,.14);color:var(--blue2)}.view-panel{margin-top:18px}.performance{padding:22px}.performance-filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.performance-grid{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.perf-card{padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--solid)}.perf-card span{display:block;color:var(--muted);font-size:.76rem}.perf-card strong{display:block;margin-top:3px;font-size:1.35rem;color:var(--blue2)}.perf-card small{display:block;margin-top:3px;color:var(--muted)}.perf-section{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.perf-section h3{margin:0 0 4px}.perf-section>p{margin:0 0 10px;color:var(--muted);font-size:.86rem}.perf-list{display:grid;gap:8px}.perf-row{display:grid;grid-template-columns:minmax(180px,1.6fr) repeat(6,minmax(70px,.55fr));gap:8px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--solid2)}.perf-row.head{background:transparent;color:var(--muted);font-size:.72rem;font-weight:900;text-transform:uppercase}.perf-row .name{font-weight:850}.perf-row .weak{color:var(--red);font-weight:950}.perf-row .good{color:var(--green);font-weight:950}.weak-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.weak-card{padding:12px;border:1px solid rgba(255,128,125,.28);border-radius:12px;background:rgba(255,128,125,.06)}.weak-card b{display:block}.weak-card span{color:var(--muted);font-size:.84rem}.history-full{padding:22px}.history-title{display:flex;justify-content:space-between;align-items:center;gap:12px}.history-title h2{margin:0}.history-title p{margin:4px 0 0;color:var(--muted);font-size:.88rem}.history{margin-top:18px;padding:0}.history>summary{list-style:none;padding:17px 20px;cursor:pointer;font-weight:950;display:flex;justify-content:space-between;gap:10px}.history>summary::-webkit-details-marker{display:none}.history-body{padding:0 20px 20px}.history-empty{color:var(--muted);padding:8px 0}.hist-item{border:1px solid var(--line);border-radius:13px;background:var(--solid);margin-top:8px}.hist-item summary{cursor:pointer;padding:12px 13px;font-weight:850}.hist-content{padding:0 13px 13px;color:var(--muted);font-size:.87rem}.hist-content b{color:var(--text)}
-.session{margin-top:18px;padding:22px}.session-head{display:flex;justify-content:space-between;gap:14px;align-items:start}.session-head h2{margin:0}.session-meta{margin-top:5px;color:var(--muted);font-size:.86rem}.session-actions{display:flex;gap:8px;flex-wrap:wrap}.progress-wrap{margin:15px 0}.progress-row{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;margin-bottom:6px}.progress-track{height:9px;border-radius:999px;background:var(--line);overflow:hidden}.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--blue2));transition:.2s}.quiz-list{display:grid;gap:13px}.quiz-item{border:1px solid var(--line);border-radius:17px;background:var(--solid);padding:17px}.quiz-top{display:flex;gap:10px;align-items:flex-start}.num{width:38px;height:38px;flex:0 0 38px;border-radius:11px;display:grid;place-items:center;background:var(--solid2);border:1px solid var(--line);color:var(--blue2);font-weight:1000}.qmeta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}.pill{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.7rem;font-weight:800}.quiz-q p{margin:0;font-weight:750}.answers{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 0 48px}.answer-btn{min-width:108px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:var(--solid2);font-weight:900;cursor:pointer}.answer-btn.selected{border-color:var(--blue);background:rgba(77,163,255,.14)}.answer-btn:disabled{cursor:default;opacity:.84}.feedback{display:none;margin:12px 0 0 48px;border:1px solid var(--line);border-radius:13px;overflow:hidden}.feedback.show{display:block}.feedback.ok{border-color:rgba(85,214,139,.35)}.feedback.no{border-color:rgba(255,128,125,.35)}.feedback-head{padding:10px 12px;font-weight:1000}.feedback.ok .feedback-head{color:var(--green);background:rgba(85,214,139,.09)}.feedback.no .feedback-head{color:var(--red);background:rgba(255,128,125,.09)}.feedback-body{padding:12px;background:var(--solid2);font-size:.88rem}.label{margin:10px 0 4px;color:var(--blue2);font-size:.71rem;font-weight:950;letter-spacing:.08em;text-transform:uppercase}.quote{margin:0;padding:10px 12px;border-left:3px solid var(--blue);background:rgba(77,163,255,.07);color:var(--muted)}.comment{margin:0;color:var(--muted)}.final-zone{margin-top:17px;text-align:center;padding:18px;border:1px dashed rgba(77,163,255,.4);border-radius:15px}.result{margin-top:12px;padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--solid);text-align:left}.result h3{margin:0 0 6px}.result p{margin:5px 0;color:var(--muted)}.result-grid{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.result-card{padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--solid2)}.hidden{display:none!important}.toast{position:fixed;right:18px;bottom:18px;z-index:60;max-width:min(390px,calc(100vw - 36px));padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--solid);box-shadow:var(--shadow);transform:translateY(130%);opacity:0;transition:.22s}.toast.show{transform:translateY(0);opacity:1}
-@media(max-width:850px){.dashboard{grid-template-columns:repeat(2,1fr)}.filters,.performance-filters{grid-template-columns:1fr 1fr}.performance-grid{grid-template-columns:repeat(2,1fr)}.perf-row{grid-template-columns:minmax(160px,1.4fr) repeat(3,minmax(65px,.6fr))}.perf-row>*:nth-child(5),.perf-row>*:nth-child(6),.perf-row>*:nth-child(7){display:none}.available{width:100%;margin-left:0}.session-head{display:block}.session-actions{margin-top:10px}}
-@media(max-width:560px){.dashboard,.filters,.performance-filters,.performance-grid{grid-template-columns:1fr}.view-tab{min-width:100%}.perf-row{grid-template-columns:1fr 1fr}.perf-row.head{display:none}.perf-row>*:nth-child(n+5){display:none}.brand small{display:none}.answers,.feedback{margin-left:0}.quiz-top{display:block}.num{margin-bottom:9px}.builder,.session{padding:17px}.topbar-inner{width:min(100% - 16px,1200px)}main{width:min(100% - 16px,1200px)}.answer-btn{flex:1;min-width:0}}
+/* PADRÃO VISUAL PMMA — AZUL V6 */
+:root{
+  color-scheme:dark;
+  --bg:#061426;--bg2:#0a1d35;--surface:rgba(13,35,62,.92);--solid:#0d2542;--solid2:#153553;
+  --text:#f4f8ff;--muted:#afbed1;--line:rgba(157,199,255,.16);--gold:#4da3ff;--gold2:#a9d4ff;
+  --green:#55d68b;--green2:#b6f3cf;--red:#ff807d;--red2:#ffc0be;--blue:#68b9ff;
+  --shadow:0 24px 70px rgba(0,0,0,.36);--font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+html[data-theme="light"]{
+  color-scheme:light;--bg:#f3f7fc;--bg2:#e8f1fb;--surface:rgba(255,255,255,.94);--solid:#fff;--solid2:#edf5fd;
+  --text:#12263d;--muted:#5a6f86;--line:rgba(35,93,151,.16);--gold:#176fce;--gold2:#0e5cae;
+  --green:#167a43;--green2:#245c3a;--red:#a73232;--red2:#7c2424;--blue:#1d6fbd;--shadow:0 22px 65px rgba(24,61,101,.13)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:var(--font);color:var(--text);background:
+  radial-gradient(circle at 12% 5%,rgba(77,163,255,.17),transparent 29rem),
+  radial-gradient(circle at 88% 5%,rgba(75,117,255,.14),transparent 26rem),
+  linear-gradient(160deg,var(--bg),var(--bg2));line-height:1.58}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:
+  linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:34px 34px;mask-image:linear-gradient(to bottom,#000,transparent 82%);z-index:-1}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.topbar{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px)}
+.topbar-inner{width:min(100% - 24px,1160px);height:68px;margin:auto;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#061426;font-weight:1000;box-shadow:0 10px 28px rgba(77,163,255,.24)}
+.brand strong{display:block;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
+.brand small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{margin-left:auto;display:flex;gap:8px}
+.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:var(--surface);display:grid;place-items:center;cursor:pointer}
+.icon-btn:hover{border-color:rgba(77,163,255,.58)}
+main{width:min(100% - 24px,1160px);margin:24px auto 80px}
+.panel{border:1px solid var(--line);border-radius:26px;background:var(--surface);box-shadow:var(--shadow);backdrop-filter:blur(16px);overflow:hidden}
+.hero{padding:clamp(24px,5vw,50px);position:relative}
+.hero::after{content:"";position:absolute;right:-90px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(77,163,255,.18),transparent 66%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold2);font-size:.72rem;font-weight:950;letter-spacing:.15em;text-transform:uppercase}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--gold)}
+h1{margin:13px 0 12px;max-width:900px;font-size:clamp(2.2rem,6vw,5rem);line-height:.97;letter-spacing:-.052em}
+h1 span{color:var(--gold)}
+.lead{max-width:900px;margin:0;color:var(--muted);font-size:1.03rem}
+.rule-box{margin-top:18px;padding:15px 17px;border:1px solid rgba(104,185,255,.30);border-radius:15px;background:rgba(104,185,255,.08)}
+.rule-box strong{color:var(--blue)}
+.rule-box p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.status-card{margin-top:20px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--solid);display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.status-copy strong{display:block}
+.status-copy span{display:block;color:var(--muted);font-size:.86rem;margin-top:3px}
+.progress-wrap{min-width:250px}
+.progress-row{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;margin-bottom:7px}
+.progress-track{height:9px;border-radius:999px;background:var(--line);overflow:hidden}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--gold2));border-radius:999px;transition:width .25s ease}
+.quiz-panel{margin-top:20px;padding:clamp(18px,4vw,36px)}
+.quiz-head{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:18px}
+.quiz-head h2{margin:0;font-size:clamp(1.55rem,3vw,2.35rem)}
+.quiz-head p{margin:5px 0 0;color:var(--muted)}
+.reset-btn{border:1px solid var(--line);background:var(--solid2);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:850;white-space:nowrap}
+.reset-btn:hover{border-color:var(--gold)}
+.quiz-list{display:grid;gap:14px}
+.quiz-item{border:1px solid var(--line);border-radius:19px;background:var(--solid);padding:19px;transition:border-color .18s ease,transform .18s ease}
+.quiz-item.answered{border-color:rgba(77,163,255,.32)}
+.quiz-q{display:grid;grid-template-columns:40px 1fr;gap:13px;align-items:start}
+.num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--solid2);border:1px solid var(--line);color:var(--gold2);font-weight:1000}
+.quiz-q p{margin:2px 0 0;font-weight:760}
+.actions{display:flex;gap:9px;margin:15px 0 0 53px}
+.answer-btn{min-width:112px;border:1px solid var(--line);background:var(--solid2);padding:9px 15px;border-radius:11px;cursor:pointer;font-weight:900;transition:.16s ease}
+.answer-btn:hover:not(:disabled){border-color:var(--gold);transform:translateY(-1px)}
+.answer-btn.selected{border-color:var(--gold);background:rgba(77,163,255,.14)}
+.answer-btn:disabled{cursor:default;opacity:.84}
+.feedback{display:none;margin:13px 0 0 53px;padding:0;border-radius:15px;overflow:hidden;border:1px solid var(--line)}
+.feedback.show{display:block}
+.feedback.ok{border-color:rgba(87,211,140,.32)}
+.feedback.no{border-color:rgba(255,130,126,.32)}
+.feedback-head{padding:12px 14px;font-weight:1000}
+.feedback.ok .feedback-head{background:rgba(87,211,140,.10);color:var(--green2)}
+.feedback.no .feedback-head{background:rgba(255,130,126,.10);color:var(--red2)}
+.feedback-body{padding:14px;background:var(--solid2);font-size:.9rem}
+.gabarito{margin:0 0 10px}
+.gabarito b{color:var(--gold2)}
+.legal-title,.comment-title{margin:12px 0 5px;color:var(--gold2);font-size:.73rem;font-weight:950;letter-spacing:.12em;text-transform:uppercase}
+.legal-quote{margin:0;padding:12px 14px;border-left:3px solid var(--gold);border-radius:0 11px 11px 0;background:rgba(77,163,255,.08);color:var(--muted)}
+.legal-quote strong{color:var(--text)}
+.comment{margin:0;color:var(--muted)}
+.final-zone{margin-top:22px;padding:22px;border:1px dashed rgba(77,163,255,.46);border-radius:19px;background:linear-gradient(90deg,rgba(77,163,255,.09),rgba(104,185,255,.05));text-align:center}
+.final-btn{display:none;min-height:49px;padding:0 21px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#061426;font-weight:1000;cursor:pointer;box-shadow:0 13px 30px rgba(77,163,255,.22)}
+.final-btn.show{display:inline-flex;align-items:center;justify-content:center}
+.waiting{color:var(--muted);font-size:.9rem}
+.result{display:none;margin-top:17px;padding:23px;border-radius:18px;border:1px solid var(--line);background:var(--solid)}
+.result.show{display:block}
+.result.pass{border-color:rgba(87,211,140,.42)}
+.result.fail{border-color:rgba(255,130,126,.42)}
+.result strong{display:block;font-size:clamp(1.55rem,4vw,2.45rem);line-height:1}
+.result.pass strong{color:var(--green)}
+.result.fail strong{color:var(--red)}
+.result p{margin:9px 0 0;color:var(--muted)}
+.review-line{margin-top:11px!important;font-size:.86rem}
+.footer{margin-top:18px;text-align:center;color:var(--muted);font-size:.8rem}
+.toast{position:fixed;right:18px;bottom:18px;z-index:50;max-width:min(390px,calc(100vw - 36px));padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--solid);box-shadow:var(--shadow);transform:translateY(130%);opacity:0;transition:.25s ease}
+.toast.show{transform:translateY(0);opacity:1}
+@media(max-width:720px){
+  .brand small{display:none}.status-card{grid-template-columns:1fr}.progress-wrap{min-width:0}
+  .quiz-head{display:block}.reset-btn{margin-top:12px}.quiz-q{grid-template-columns:1fr}
+  .actions,.feedback{margin-left:0}.num{width:36px;height:36px}.answer-btn{flex:1}
+  .hero{padding:24px 20px}.quiz-panel{padding:18px 12px}.quiz-item{padding:16px}
+}
+@media print{
+  .topbar,.reset-btn,.actions,.final-zone,.toast{display:none!important}
+  body{background:#fff;color:#111}.panel,.quiz-item{box-shadow:none;background:#fff;border-color:#ccc}
+  .feedback{display:none!important}
+}
 
-/* V6.1 Beta — gerenciamento do banco */
-.top-actions .accent-btn{border-color:rgba(77,163,255,.38);color:var(--blue2)}
-.filters.filters-7{grid-template-columns:repeat(4,1fr)}
-.performance-filters{grid-template-columns:repeat(5,1fr)}
-.bank-tools{margin-top:14px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
-.bank-view{padding:22px}.bank-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}
-.bank-filters{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:10px;margin-top:14px}
-.field input,.field textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:var(--solid2);color:var(--text);font:inherit}
-.field textarea{min-height:92px;resize:vertical}.field input{min-height:43px}
-.bank-list{display:grid;gap:9px;margin-top:14px}.bank-item{border:1px solid var(--line);border-radius:14px;background:var(--solid);padding:13px}
-.bank-item.inactive{opacity:.72}.bank-item-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.bank-item-q{font-weight:750;margin:8px 0 0}.bank-item-meta{display:flex;gap:6px;flex-wrap:wrap}.bank-item-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.mini-btn{border:1px solid var(--line);border-radius:9px;background:var(--solid2);padding:7px 9px;cursor:pointer;font-weight:850;font-size:.78rem}.mini-btn:hover{border-color:var(--blue)}.mini-btn.danger{border-color:rgba(255,128,125,.28);color:var(--red)}.mini-btn.warn{color:#f3c56b}.status-dot{font-size:.72rem;font-weight:950}.status-dot.on{color:var(--green)}.status-dot.off{color:var(--red)}
-.bank-pager{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:14px;color:var(--muted);font-size:.85rem}.bank-pager-actions{display:flex;gap:8px}.bank-empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px}
-.modal{position:fixed;inset:0;z-index:100;background:rgba(1,8,17,.72);backdrop-filter:blur(8px);display:grid;place-items:center;padding:14px}.modal.hidden{display:none}.modal-card{width:min(960px,100%);max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:20px;background:var(--solid);box-shadow:var(--shadow);padding:20px}.modal-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.modal-head h2{margin:0}.modal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.modal-grid .wide{grid-column:1/-1}.modal-actions{margin-top:16px;display:flex;justify-content:flex-end;gap:8px}.danger-note{margin-top:10px;padding:10px 12px;border:1px solid rgba(255,128,125,.25);border-radius:11px;background:rgba(255,128,125,.06);color:var(--muted);font-size:.83rem}
-.import-summary{margin-top:12px;padding:12px;border:1px dashed rgba(77,163,255,.35);border-radius:12px;color:var(--muted);font-size:.85rem}.origin-pill{border-color:rgba(77,163,255,.3);color:var(--blue2)}
-@media(max-width:900px){.filters.filters-7,.performance-filters,.bank-filters,.bank-metrics{grid-template-columns:repeat(2,1fr)}.modal-grid{grid-template-columns:1fr}}
-@media(max-width:620px){.filters.filters-7,.performance-filters,.bank-filters,.bank-metrics{grid-template-columns:1fr}.bank-item-top{display:block}.bank-item-actions{justify-content:flex-start;margin-top:10px}.top-actions .small-btn{padding:8px 9px;font-size:.75rem}}
+.final-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.secondary-btn{min-height:45px;padding:0 18px;border:1px solid var(--line);border-radius:13px;background:var(--solid2);font-weight:900;cursor:pointer}
+.secondary-btn:hover{border-color:var(--gold)}
+.template-note{margin-top:15px;padding:13px 15px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:.84rem}
+
+.mode-card{margin-top:16px;padding:16px 17px;border:1px solid var(--line);border-radius:16px;background:var(--solid);display:flex;gap:18px;align-items:center;justify-content:space-between}
+.mode-copy strong{display:block}.mode-copy span{display:block;color:var(--muted);font-size:.86rem;margin-top:3px;max-width:720px}
+.mode-switch{display:flex;gap:7px;padding:5px;border:1px solid var(--line);border-radius:14px;background:var(--solid2);flex-shrink:0}
+.mode-btn{border:0;border-radius:10px;background:transparent;padding:9px 13px;cursor:pointer;font-weight:900;color:var(--muted)}
+.mode-btn.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#061426;box-shadow:0 8px 20px rgba(77,163,255,.18)}
+.mode-btn:hover:not(.active){color:var(--text)}
+.answer-btn.blank-selected{border-color:var(--blue);background:rgba(104,185,255,.14)}
+.feedback.blank{border-color:rgba(104,185,255,.34)}
+.feedback.blank .feedback-head{background:rgba(104,185,255,.10);color:var(--gold2)}
+.result-meta{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 2px}
+.meta-pill{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--solid2);color:var(--muted);font-size:.78rem;font-weight:800}
+.category-title{margin:20px 0 9px;color:var(--gold2);font-size:.77rem;font-weight:950;letter-spacing:.11em;text-transform:uppercase}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;text-align:left}
+.category-card{padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:var(--solid2)}
+.category-card strong{font-size:.9rem;line-height:1.25;color:var(--text)}
+.category-card span{display:block;margin-top:6px;font-weight:950;color:var(--gold2)}
+.category-card small{display:block;margin-top:3px;color:var(--muted);font-size:.76rem}
+@media(max-width:720px){.mode-card{display:block}.mode-switch{margin-top:12px;width:100%}.mode-btn{flex:1}.actions{flex-wrap:wrap}.answer-btn{min-width:0}}
+@media print{.mode-card{display:none!important}}
 
 </style>
 </head>
 <body>
-<header class="topbar"><div class="topbar-inner"><div class="brand"><span class="brand-mark">✓</span><span><strong>BANCO PMMA 2026</strong><small>V6.1 Beta • TESTE GITHUB PAGES • 8 questões técnicas</small></span></div><div class="top-actions"><button class="small-btn" id="exportBtn">Exportar backup</button><button class="small-btn" id="importBackupBtn">Importar backup</button><button class="icon-btn" id="themeBtn" title="Alternar tema">◐</button><input id="importBackupFile" type="file" accept="application/json,.json" hidden></div></div></header>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">✓</span>
+      <span><strong id="brandTitle">Simulado PMMA</strong><small id="brandSubtitle"></small></span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Alternar tema" title="Alternar tema">◐</button>
+    </div>
+  </div>
+</header>
+
 <main>
-<section class="panel hero"><div class="eyebrow">PMMA 2026 • TESTE DE COMPATIBILIDADE WEB</div><h1>Teste <span>GitHub Pages</span></h1><p>Versão pública de teste com apenas 8 questões técnicas. Serve para validar carregamento no PC, Android e iPhone antes de publicar qualquer banco real.</p><div class="test-note"><b>VERSÃO DE TESTE:</b> este arquivo NÃO contém o banco real. Ele possui somente 8 questões técnicas, uma por disciplina.<br><span id="compatStatus">⏳ Executando diagnóstico do navegador...</span></div></section>
+  <section class="panel hero">
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1>Missão: <span id="topicTitle"></span></h1>
+    <p class="lead" id="lead"></p>
+    <div class="rule-box">
+      <strong>Critério de julgamento</strong>
+      <p id="ruleText"></p>
+    </div>
+    <div class="mode-card">
+      <div class="mode-copy">
+        <strong>Modo do simulado</strong>
+        <span id="modeHelp"></span>
+      </div>
+      <div class="mode-switch" role="group" aria-label="Modo do simulado">
+        <button class="mode-btn" id="studyModeBtn" type="button" data-mode="study">Modo Estudo</button>
+        <button class="mode-btn" id="examModeBtn" type="button" data-mode="exam">Modo Prova</button>
+      </div>
+    </div>
 
-<section class="panel view-tabs" aria-label="Áreas do banco"><button class="view-tab active" data-view="questions">QUESTÕES</button><button class="view-tab" data-view="performance">DESEMPENHO</button><button class="view-tab" data-view="history">HISTÓRICO <span id="historyCountTab">0</span></button><button class="view-tab" data-view="bank">BANCO <span id="bankCountTab">0</span></button></section>
+    <div class="status-card">
+      <div class="status-copy">
+        <strong>Progresso da missão</strong>
+        <span id="statusText">Nenhuma questão respondida.</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-row"><span>Respondidas</span><strong id="answeredLabel">0/0</strong></div>
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      </div>
+    </div>
+  </section>
 
-<div id="questionsView" class="view-panel">
-<section class="panel builder" id="builder"><div class="section-head"><div><h2>Montar sessão</h2><p>Filtre o banco como em um caderno de questões.</p></div></div><div class="filters filters-7"><div class="field"><label>Disciplina</label><select id="fDiscipline"></select></div><div class="field"><label>Assunto</label><select id="fTopic"></select></div><div class="field"><label>Dificuldade</label><select id="fDifficulty"></select></div><div class="field"><label>Origem</label><select id="fOrigin"></select></div><div class="field"><label>Status</label><select id="fStatus"><option value="all">Todas</option><option value="new">Nunca respondidas</option><option value="wrong">Já errei alguma vez</option><option value="weak">Pontos fracos (&lt;70%)</option><option value="seen">Já respondidas</option></select></div><div class="field"><label>Quantidade</label><select id="fCount"><option>10</option><option selected>20</option><option>30</option><option>50</option><option>100</option><option value="all">Todas disponíveis</option></select></div><div class="field"><label>Modo</label><select id="fMode"><option value="study">Estudo — correção imediata</option><option value="exam">Prova — correção ao final</option></select></div></div><div class="builder-row"><button class="primary-btn" id="startBtn">INICIAR SESSÃO</button><button class="secondary-btn" id="wrongQuick">Treinar meus erros</button><button class="secondary-btn" id="weakQuick">Treinar pontos fracos</button><span class="available">Disponíveis com os filtros: <b id="availableCount">0</b></span></div></section>
-</div>
+  <section class="panel quiz-panel">
+    <div class="quiz-head">
+      <div>
+        <h2>Julgue os itens</h2>
+        <p id="quizIntro">Marque CERTO ou ERRADO.</p>
+      </div>
+      <button class="reset-btn" id="resetBtn" type="button">Reiniciar missão</button>
+    </div>
 
-<section class="panel performance view-panel hidden" id="performanceView"><div class="section-head"><div><h2>Desempenho</h2><p>Analise seu rendimento geral ou filtre uma parte específica do banco.</p></div></div><div class="performance-filters"><div class="field"><label>Disciplina</label><select id="pDiscipline"></select></div><div class="field"><label>Assunto</label><select id="pTopic"></select></div><div class="field"><label>Dificuldade</label><select id="pDifficulty"></select></div><div class="field"><label>Origem</label><select id="pOrigin"></select></div><div class="field"><label>Agrupar por</label><select id="pGroup"><option value="discipline">Disciplina</option><option value="topic">Assunto</option><option value="difficulty">Dificuldade</option><option value="origin">Origem</option></select></div></div><div class="performance-grid" id="performanceMetrics"></div><div class="perf-section"><h3>Detalhamento</h3><p>Percentuais consideram todas as respostas registradas no histórico individual das questões ativas.</p><div class="perf-list" id="performanceBreakdown"></div></div><div class="perf-section"><h3>Pontos fracos</h3><p>Grupos já treinados com menos de 70% de acerto histórico.</p><div class="weak-box" id="weakAreas"></div></div></section>
+    <div class="quiz-list" id="quizList"></div>
 
-<section class="panel history-full view-panel hidden" id="historyView"><div class="history-title"><div><h2>Histórico de tentativas</h2><p>Resultados finalizados permanecem no histórico mesmo que uma questão seja posteriormente desativada.</p></div><strong id="historyCount">0</strong></div><div class="history-body" id="historyBody"></div></section>
+    <div class="final-zone">
+      <div class="waiting" id="waitingText"></div>
+      <button class="final-btn" id="finalBtn" type="button">VER RESULTADO FINAL</button>
+      <div class="result" id="resultBox"></div>
+      <div class="final-actions" id="finalActions" style="display:none">
+        <button class="secondary-btn" id="retryWrongBtn" type="button">Refazer somente as erradas</button>
+        <button class="secondary-btn" id="resetBtn2" type="button">Refazer tudo</button>
+      </div>
+    </div>
+  </section>
 
-<section class="panel bank-view view-panel hidden" id="bankView"><div class="section-head"><div><h2>Gerenciar banco <span class="pill origin-pill" id="bankSecurityBadge">🔓 DESBLOQUEADO</span></h2><p>Área administrativa protegida por PIN. Importe novos blocos, corrija questões e retire itens desatualizados sem reconstruir o HTML.</p></div></div><div class="bank-metrics" id="bankMetrics"></div><div class="bank-tools"><button class="primary-btn" id="importQuestionsBtn">IMPORTAR QUESTÕES (.JSON)</button><button class="secondary-btn" id="exportBankBtn">Exportar banco de questões</button><button class="secondary-btn" id="changePinBtn">Alterar PIN</button><button class="secondary-btn" id="lockBankBtn">🔒 Bloquear banco</button><input id="importQuestionsFile" type="file" accept="application/json,.json" hidden></div><div class="import-summary"><b>Área protegida:</b> o PIN é solicitado para acessar o gerenciamento e novamente antes de exclusões definitivas. O PIN não é salvo em texto; somente um hash com salt fica armazenado no navegador. Ao recarregar ou fechar esta página, a área BANCO volta a ficar bloqueada.</div><div class="bank-filters"><div class="field"><label>Pesquisar</label><input id="bSearch" placeholder="ID, texto, referência..."></div><div class="field"><label>Disciplina</label><select id="bDiscipline"></select></div><div class="field"><label>Origem</label><select id="bOrigin"></select></div><div class="field"><label>Status</label><select id="bStatus"><option value="all">Ativas e desativadas</option><option value="active">Somente ativas</option><option value="inactive">Somente desativadas</option></select></div></div><div class="bank-list" id="bankList"></div><div class="bank-pager"><span id="bankPagerInfo"></span><div class="bank-pager-actions"><button class="secondary-btn" id="bankPrev">Anterior</button><button class="secondary-btn" id="bankNext">Próxima</button></div></div></section>
+  <div class="footer" id="footerText"></div>
+</main>
 
-<section class="panel session hidden" id="sessionPanel"><div class="session-head"><div><h2 id="sessionTitle">Sessão</h2><div class="session-meta" id="sessionMeta"></div></div><div class="session-actions"><button class="secondary-btn" id="newSessionBtn">Nova sessão</button><button class="secondary-btn" id="restartSessionBtn">Reiniciar esta sessão</button></div></div><div class="progress-wrap"><div class="progress-row"><span>Respondidas</span><strong id="answeredLabel">0/0</strong></div><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div></div><div class="quiz-list" id="quizList"></div><div class="final-zone"><div id="waitingText"></div><button class="primary-btn hidden" id="finalBtn">FINALIZAR E SALVAR RESULTADO</button><div id="resultBox"></div><div class="builder-row" id="afterActions" style="justify-content:center"></div></div></section>
-</main><div class="toast" id="toast"></div>
-
-<div class="modal hidden" id="editModal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>Editar questão</h2><button class="icon-btn" id="closeEditBtn">✕</button></div><input type="hidden" id="eUid"><div class="modal-grid"><div class="field"><label>ID permanente</label><input id="eUidDisplay" disabled></div><div class="field"><label>Gabarito</label><select id="eAnswer"><option value="true">CERTO</option><option value="false">ERRADO</option></select></div><div class="field"><label>Disciplina</label><input id="eDiscipline"></div><div class="field"><label>Assunto</label><input id="eTopic"></div><div class="field"><label>Dificuldade</label><select id="eDifficulty"><option>Fácil</option><option>Média</option><option>Difícil</option><option>Muito difícil</option><option>Não classificada</option></select></div><div class="field"><label>Origem</label><input id="eOrigin"></div><div class="field wide"><label>Questão</label><textarea id="eQuestion"></textarea></div><div class="field wide"><label>Referência</label><textarea id="eRef"></textarea></div><div class="field wide"><label>Fundamento</label><textarea id="eLaw"></textarea></div><div class="field wide"><label>Comentário</label><textarea id="eComment"></textarea></div></div><div class="danger-note">O ID não muda. Se o gabarito for alterado, o histórico individual dessa questão será zerado para não misturar estatísticas de versões diferentes. O histórico geral das tentativas antigas permanece.</div><div class="modal-actions"><button class="secondary-btn" id="cancelEditBtn">Cancelar</button><button class="primary-btn" id="saveEditBtn">SALVAR ALTERAÇÕES</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const BASE_BANK=[{"uid":"TEST-POR-001","discipline":"Português","topic":"Teste de importação","difficulty":"Fácil","origin":"TESTE — V6.1","active":true,"version":1,"a":true,"q":"[TESTE DE IMPORTAÇÃO] Esta questão pertence à disciplina Português e foi criada exclusivamente para validar o funcionamento do Banco PMMA 2026.","ref":"Teste técnico — Português","law":"O item foi criado exclusivamente para testar cadastro, filtros, histórico e backup; sua disciplina cadastrada é Português.","comment":"CERTO. Esta não é uma questão de conteúdo. Ela serve apenas para verificar se o banco identifica corretamente a disciplina Português."},{"uid":"TEST-RL-001","discipline":"Raciocínio Lógico","topic":"Teste de importação","difficulty":"Média","origin":"TESTE — V6.1","active":true,"version":1,"a":false,"q":"[TESTE DE IMPORTAÇÃO] Esta questão foi cadastrada no Banco PMMA como pertencente à disciplina História do Brasil.","ref":"Teste técnico — Raciocínio Lógico","law":"O cadastro desta questão define a disciplina como Raciocínio Lógico.","comment":"ERRADO. A frase foi propositalmente montada com a disciplina incorreta. O cadastro real é Raciocínio Lógico."},{"uid":"TEST-HB-001","discipline":"História do Brasil","topic":"Teste de importação","difficulty":"Difícil","origin":"TESTE — V6.1","active":true,"version":1,"a":true,"q":"[TESTE DE IMPORTAÇÃO] O identificador TEST-HB-001 foi reservado para uma questão técnica de História do Brasil neste pacote de validação.","ref":"Teste técnico — História do Brasil","law":"O próprio pacote atribui a esta questão o ID TEST-HB-001 e a disciplina História do Brasil.","comment":"CERTO. O objetivo é conferir se ID, disciplina, origem e dificuldade permanecem corretos após importar e restaurar um backup."},{"uid":"TEST-HM-001","discipline":"História do Maranhão","topic":"Teste de importação","difficulty":"Muito difícil","origin":"TESTE — V6.1","active":true,"version":1,"a":false,"q":"[TESTE DE IMPORTAÇÃO] Esta questão técnica deve aparecer no filtro de origem como CEBRASPE.","ref":"Teste técnico — História do Maranhão","law":"A origem cadastrada desta questão é TESTE — V6.1, e não CEBRASPE.","comment":"ERRADO. O detalhe decisivo é a origem. Ela deve aparecer no filtro TESTE — V6.1."},{"uid":"TEST-GB-001","discipline":"Geografia do Brasil","topic":"Teste de importação","difficulty":"Fácil","origin":"TESTE — V6.1","active":true,"version":1,"a":true,"q":"[TESTE DE IMPORTAÇÃO] Esta questão está inicialmente ativa e, por isso, deve poder participar de uma sessão quando o filtro TESTE — V6.1 for selecionado.","ref":"Teste técnico — Geografia do Brasil","law":"O campo active desta questão foi definido como true.","comment":"CERTO. Depois do primeiro teste, esta é uma boa questão para DESATIVAR e verificar se ela sai das sessões, mas permanece no banco."},{"uid":"TEST-GM-001","discipline":"Geografia do Maranhão","topic":"Teste de importação","difficulty":"Média","origin":"TESTE — V6.1","active":true,"version":1,"a":false,"q":"[TESTE DE IMPORTAÇÃO] Se esta questão for desativada, ela deverá ser apagada definitivamente do banco e do histórico.","ref":"Teste técnico — Geografia do Maranhão","law":"No V6.1, desativar preserva a questão no banco e seu histórico; excluir definitivamente é uma operação diferente.","comment":"ERRADO. Desativar não significa excluir. A questão permanece registrada, apenas deixa de entrar nas sessões normais."},{"uid":"TEST-LEG-001","discipline":"Legislação Institucional","topic":"Teste de importação","difficulty":"Difícil","origin":"TESTE — V6.1","active":true,"version":1,"a":true,"q":"[TESTE DE IMPORTAÇÃO] Esta questão foi criada apenas para validar a disciplina Legislação Institucional, sem representar cobrança de uma lei específica.","ref":"Teste técnico — Legislação Institucional","law":"Não há fundamento legal nesta questão, pois ela é exclusivamente técnica e deve ser removida após a validação.","comment":"CERTO. Em questões reais de legislação, a referência deverá indicar a lei e os dispositivos correspondentes. Esta é apenas uma questão de teste."},{"uid":"TEST-INF-001","discipline":"Informática","topic":"Teste de importação","difficulty":"Muito difícil","origin":"TESTE — V6.1","active":true,"version":1,"a":false,"q":"[TESTE DE IMPORTAÇÃO] O backup completo do V6.1 registra apenas o histórico de respostas, não incluindo o banco de questões.","ref":"Teste técnico — Informática / Banco PMMA","law":"Na V6.1 atual, o backup completo serializa o objeto state, que contém o banco de questões, estatísticas, histórico e sessão.","comment":"ERRADO. O backup completo inclui o banco de questões. Esta questão também serve para conferir isso durante o teste de restauração."}];
-const KEY='pmma-github-pages-compat-test-v1';
-const THEME_KEY='pmma-github-pages-compat-theme-v1';
-const APP_VERSION='v6.1-github-pages-compat-test';
-const ADMIN_KEY='pmma-github-pages-compat-admin-pin-v1';
-let adminUnlocked=false;
-const $=s=>document.querySelector(s);
-const PAGE_SIZE=25;
-let bankPage=1;
-let byUid=new Map();
+/* ============================================================
+   CONFIGURAÇÃO DO SIMULADO
+   Para criar outro simulado, normalmente só altere este bloco
+   e substitua o conteúdo de quizData. A chave de salvamento é automática. O modelo inclui Modo Estudo e Modo Prova.
+   ============================================================ */
+const CONFIG={
+  appTitle:"Simulado PMMA",
+  topic:"Estatuto dos Policiais Militares da PM-MA",
+  subtitle:"100 questões comentadas",
+  source:"Lei estadual nº 6.513, de 30/11/1995",
+  standard:"Certo/Errado • Padrão CEBRASPE",
+  description:"Bateria com 100 itens da apostila enviada, com gabarito e fundamentação reproduzidos do gabarito comentado.",
+  rule:"Julgue os itens com base na Lei nº 6.513/1995 e na fundamentação apresentada na apostila.",
+  passPercent:70,
+  cebraspeScore:true
+};
 
-function inferOrigin(q){
- const text=String(q.q||'').toUpperCase();
- if(text.includes('CEBRASPE')) return 'CEBRASPE';
- if(String(q.uid||'').startsWith('hb-')) return 'Autoral — PMMA 2026';
- return 'Castro / Apostila';
+const quizData=[{"id":1,"cat":"Situação e serviço policial-militar","a":true,"q":"A Lei estadual nº 6.513, de 30/11/1995, regula a situação, obrigações, direitos, deveres e prerrogativas dos policiais-militares da Polícia Militar do Maranhão.","ref":"Questão 01 da apostila • Art. 1º","law":"Art. 1º - Esta Lei regula a situação, obrigações, direitos, deveres e prerrogativas<br>dos policiais-militares da Polícia Militar do Maranhão.","comment":""},{"id":2,"cat":"Situação e serviço policial-militar","a":true,"q":"Os integrantes da Polícia Militar constituem a categoria de Servidores Públicos Militares do Estado. Para fins específicos, relativos ao Estatuto dos Policiais-Militares da Polícia Militar do Maranhão, são consideradas equivalentes as expressões “servidor público militar estadual” e “militar”.","ref":"Questão 02 da apostila • Art. 2º","law":"Art. 2º - Os integrantes da Polícia Militar constituem a categoria de Servidores<br>Públicos Militares do Estado.<br><br>§1º - São equivalentes as expressões “servidor público militar estadual”,<br>“servidor público militar”, “militar”, “policial militar” e “servidor militar do estado”<br>para fins deste Estatuto.","comment":""},{"id":3,"cat":"Situação e serviço policial-militar","a":false,"q":"(2026 - EMERSON CASTRO) Os incluídos na Polícia Militar, voluntariamente durante o tempo que se comprometeram a servir são considerados servidores públicos militares em atividade enquanto que os componentes da reserva remunerada, quando convocados, são considerados inativos.","ref":"Questão 03 da apostila • Art. 2º, § 2º","law":"Art. 2º, § 2º - Os servidores públicos militares encontram-se em uma das<br>seguintes situações:<br><br>I- na ATIVA:<br><br>a) os militares de carreira;<br><br>b) os incluídos na Polícia Militar, voluntariamente durante o tempo que se<br>comprometeram a servir;<br><br>c) os componentes da reserva remunerada, quando convocados;<br><br>d) os alunos dos cursos de formação de policiais-militares.","comment":""},{"id":4,"cat":"Situação e serviço policial-militar","a":true,"q":"(2026 - EMERSON CASTRO) São considerados policiais-militares na inatividade os policiais-militares reformados que, embora definitivamente dispensados da prestação de serviço na ativa, continuem percebendo remuneração do Estado do Maranhão.","ref":"Questão 04 da apostila • Art. 2º, § 2º","law":"Art. 2º, § 2º - Os servidores públicos militares encontram-se em uma das<br>seguintes situações:<br><br>II- na inatividade:<br><br>a) os militares na reserva remunerada sujeitos à convocação;<br><br>b) reformados, por terem sido dispensados definitivamente da prestação de<br>serviço na ativa, continuando a perceber remuneração do Estado.","comment":""},{"id":5,"cat":"Situação e serviço policial-militar","a":false,"q":"(2026 - EMERSON CASTRO) A reserva remunerada aplica-se apenas aos Oficiais, enquanto a reforma é exclusiva para as Praças.","ref":"Questão 05 da apostila • Art. 2º, § 2º","law":"Art. 2º, § 2º - Os servidores públicos militares encontram-se em uma das<br>seguintes situações:<br><br>II- na inatividade:<br><br>a) os militares na reserva remunerada sujeitos à convocação;<br><br>b) reformados, por terem sido dispensados definitivamente da prestação de<br>serviço na ativa, continuando a perceber remuneração do Estado.","comment":""},{"id":6,"cat":"Situação e serviço policial-militar","a":false,"q":"(2026 - EMERSON CASTRO) Apenas o militar na reserva remunerada continua a perceber remuneração do Estado, perdendo o reformado esse direito.","ref":"Questão 06 da apostila • Art. 2º, § 2º","law":"Art. 2º, § 2º - Os servidores públicos militares encontram-se em uma das<br>seguintes situações:<br><br>II- na inatividade:<br><br>a) os militares na reserva remunerada sujeitos à convocação;<br><br>b) reformados, por terem sido dispensados definitivamente da prestação de<br>serviço na ativa, continuando a perceber remuneração do Estado.","comment":""},{"id":7,"cat":"Situação e serviço policial-militar","a":true,"q":"(2026 - EMERSON CASTRO) O militar na reserva remunerada ainda está sujeito à convocação para o serviço ativo, enquanto o reformado foi dispensado definitivamente.","ref":"Questão 07 da apostila • Art. 2º, § 2º","law":"Art. 2º, § 2º - Os servidores públicos militares encontram-se em uma das<br>seguintes situações:<br><br>II- na inatividade:<br><br>a) os militares na reserva remunerada sujeitos à convocação;<br><br>b) reformados, por terem sido dispensados definitivamente da prestação de<br>serviço na ativa, continuando a perceber remuneração do Estado.","comment":""},{"id":8,"cat":"Situação e serviço policial-militar","a":false,"q":"(2026 - EMERSON CASTRO) O serviço policial-militar consiste no exercício de atividades inerentes à Policia Militar e compreende todos os encargos previstos na legislação especifica e peculiar relacionadas com o policiamento ostensivo, a defesa civil, e a preservação da ordem pública.","ref":"Questão 08 da apostila • Art. 3º","law":"Art. 3º - O serviço policial-militar consiste no exercício de atividades inerentes<br>à Policia Militar e compreende todos os encargos previstos na legislação especifica<br>e peculiar relacionadas com o policiamento ostensivo e preservação da ordem<br>pública.","comment":""},{"id":9,"cat":"Carreira e ingresso","a":true,"q":"A carreira policial-militar é privativa dos militares da ativa, inicia-se com ingresso na Policia Militar e obedece à sequência de graus hierárquicos, sendo que a carreira de Oficial da Polícia Militar é privativa de brasileiros natos.","ref":"Questão 09 da apostila • Art. 4º","law":"Art. 4º - A carreira policial-militar é caracterizada por atividade contínua e devotada às finalidades da Polícia Militar.<br>§ 1º - A carreira policial-militar é privativa dos militares da ativa, inicia-se com ingresso na Polícia Militar e obedece à sequência de graus hierárquicos.<br>§ 2º - É privativa de brasileiros natos a carreira de Oficial da Polícia Militar.","comment":""},{"id":10,"cat":"Carreira e ingresso","a":false,"q":"(2026 - EMERSON CASTRO) Luandino Zambi, cidadão angolano naturalizado brasileiro poderá ser oficial da PMMA, desde que seja aprovado em todas as etapas do concurso público e conclua, com aproveitamento, o Curso de Formação de Oficiais (CFO)","ref":"Questão 10 da apostila • Art. 4º, § 2º","law":"Art. 4º, § 2º - É privativa de brasileiros natos a carreira de Oficial da Polícia<br>Militar.","comment":""},{"id":11,"cat":"Carreira e ingresso","a":true,"q":"(2017 – CEBRASPE – PMMA) Colombiano e venezuelano naturalizados brasileiros podem ser praças, mas não oficiais.","ref":"Questão 11 da apostila • Art. 8º / Art. 4º, § 2º","law":"Art. 8º - O ingresso na Polícia Militar do Maranhão é facultado a todos os<br>brasileiros, sem distinção de raça ou crença religiosa, mediante matrícula ou<br>nomeação, após aprovação em concurso público de provas e/ou de provas e<br>títulos.<br><br>Art. 4º, § 2º - É privativa de brasileiros natos a carreira de Oficial da Polícia<br>Militar.","comment":""},{"id":12,"cat":"Carreira e ingresso","a":false,"q":"(2026 - EMERSON CASTRO) O ingresso na Polícia Militar do Maranhão é facultado a todos os brasileiros, sem distinção de raça ou crença religiosa, mediante matrícula ou nomeação, após aprovação em concurso público de provas e/ou de títulos.","ref":"Questão 12 da apostila • Art. 8º","law":"Art. 8º - O ingresso na Polícia Militar do Maranhão é facultado a todos os<br>brasileiros, sem distinção de raça ou crença religiosa, mediante matrícula ou<br>nomeação, após aprovação em concurso público de provas e/ou de provas e<br>títulos.","comment":"Cuidado! A questão fala “...concurso público de provas e/ou de títulos” o que<br>dá a ideia que podemos ter um concurso somente de títulos o que não é correto<br>segundo o artigo 8º. Na verdade o que pode ocorrer é um concurso público de<br>provas e/ou de provas e títulos."},{"id":13,"cat":"Carreira e ingresso","a":false,"q":"(2026 - EMERSON CASTRO) Petronio Souza, brasileiro, 29 anos de idade, aluno da Loja do Concurseiro, resolveu prestar concurso público para Soldado da PM, no entanto, o fato do mesmo ser casado e ter dois filhos, inviabilizará a realização do seu sonho, já que ser solteiro é um dos requisitos para ingressar na corporação.","ref":"Questão 13 da apostila • Art. 9º","law":"Art. 9º - Para a matrícula no estabelecimento de ensino militar destinados à<br>formação de Oficiais, Sargentos e Soldados PM, QOPM e QOPM Fem, é necessário<br>que o candidato satisfaça as seguintes condições:<br><br>I- ser brasileiro;<br><br>II- ser solteiro; (Revogado pela Lei nº 8.362, de 29/12/2005)<br><br>III- estar em dia com as obrigações militares e eleitorais;<br><br>(...)","comment":""},{"id":14,"cat":"Carreira e ingresso","a":false,"q":"Ter no mínimo 1,65 m de altura, se masculino, e 1,60 m de altura se do sexo feminino e possuir até a data limite da inscrição a idade máxima de 30 (trinta) anos, são algumas das condições necessárias para a matrícula no estabelecimento de ensino militar destinados à formação de Oficiais, Sargentos e Soldados PM, QOPM e QOPM Fem.","ref":"Questão 14 da apostila • Art. 9º","law":"Art. 9º - Para a matrícula no estabelecimento de ensino militar destinados à<br>formação de Oficiais, Sargentos e Soldados PM, QOPM e QOPM Fem, é necessário<br>que o candidato satisfaça as seguintes condições:<br><br>IV- possuir, até a data limite da inscrição, a idade máxima de 35 (trinta e<br>cinco) anos; (Redação dada pela MEDIDA PROVISÓRIA nº 554 de 09 de Junho de<br>2026)<br><br>VII- ter no mínimo 1,60 m de altura, se do sexo masculino, e 1,55 m de altura,<br>se do sexo feminino; (Redação dada pela MEDIDA PROVISÓRIA nº 554 de 09 de<br>Junho de 2026)","comment":""},{"id":15,"cat":"Carreira e ingresso","a":false,"q":"(2026 - EMERSON CASTRO) É obrigatória a realização do exame toxicológico para os candidatos aos cursos de formação da Polícia Militar do Maranhão, possuindo o mesmo caráter eliminatório, assim como, devem ser habilitados para a direção de veículos automotor, no mínimo, na categoria \"A\" E \"B\".","ref":"Questão 15 da apostila • Art. 9º","law":"Art. 9º, IX- Ser habilitado para a direção de veículos automotor, no mínimo,<br>na categoria \"A\" OU \"B\".<br><br>Parágrafo único. É obrigatória a realização do exame toxicológico para os<br>candidatos aos cursos de formação da Polícia Militar do Maranhão, possuindo o<br>mesmo caráter eliminatório.","comment":""},{"id":16,"cat":"Carreira e ingresso","a":true,"q":"(2026 - EMERSON CASTRO) O ingresso no Quadro de Oficiais, no posto inicial da carreira, será através do Curso de Formação de Oficiais da Polícia Militar, no qual serão matriculados os candidatos aprovados em concurso público.","ref":"Questão 16 da apostila • Art. 10","law":"Art. 10 - O ingresso no Quadro de Oficiais, no posto inicial da carreira, será<br>através do Curso de Formação de Oficiais da Polícia Militar, no qual serão<br>matriculados os candidatos aprovados em concurso público.","comment":""},{"id":17,"cat":"Carreira e ingresso","a":false,"q":"O ingresso no Quadro de Oficiais de Saúde (QOS) será mediante concurso público de provas e/ou de provas e títulos e aprovação inclusive nos exames: médico, físico e psicotécnico. Além disso, o candidato deverá possuir, até a data limite da inscrição, a idade de 30 (trinta) anos, dentre outras condições necessárias.","ref":"Questão 17 da apostila • Art. 13","law":"Art. 13 - O ingresso no Quadro de Oficiais de Saúde (QOS) será mediante<br>concurso público de provas e/ou de provas e títulos e aprovação inclusive nos<br>exames: médico, físico e psicotécnico.<br><br>§ 1º - Para ingresso no Quadro a que se refere o caput deste artigo, o<br>candidato deverá possuir, até a data limite da inscrição, a idade de 35 (trinta e<br>cinco) anos, devendo, ainda, preencher as condições exigidas nos incisos I, III,<br>V e VI do art. 9º desta Lei.","comment":""},{"id":18,"cat":"Carreira e ingresso","a":false,"q":"Os candidatos aprovados em concurso para o Quadro de Oficiais de Saúde (QOS) serão submetidos a estágio não superior a 90 (noventa) dias, findo o qual serão nomeados no posto de 1º Tenente PM Médico, 1º Tenente PM Dentista, 1º Tenente PM Veterinário e 1º Tenente PM Psicólogo, obedecida a rigorosa ordem de classificação, no estágio, dentro dos Quadros.","ref":"Questão 18 da apostila • Art. 13","law":"Art. 13 - O ingresso no Quadro de Oficiais de Saúde (QOS) será mediante<br>concurso público de provas e/ou de provas e títulos e aprovação inclusive nos<br>exames: médico, físico e psicotécnico.<br><br>§2º - Os candidatos aprovados em concurso a que se refere este artigo serão<br>submetidos a estágio NÃO INFERIOR a 90 (noventa) dias, findo o qual serão<br>nomeados no posto de 1º Tenente PM Médico, 1º Tenente PM Dentista, 1º<br>Tenente PM Veterinário e 1º Tenente PM Psicólogo, obedecida a rigorosa ordem<br>de classificação, no estágio, dentro dos Quadros.","comment":""},{"id":19,"cat":"Carreira e ingresso","a":true,"q":"Situação hipotética: Roberto, médico aprovado no concurso para o Quadro de Oficiais de Saúde, concluiu com aproveitamento o estágio probatório obrigatório de 45 dias na corporação. Assertiva: À luz das regras estatutárias, Roberto não poderá ser imediatamente nomeado ao posto inicial, pois a legislação determina que os aprovados sejam submetidos a um estágio inicial não inferior a 90 dias.","ref":"Questão 19 da apostila • Art. 13, §2º","law":"Art. 13, §2º - Os candidatos aprovados em concurso a que se refere este<br>artigo serão submetidos a estágio não inferior a 90 (noventa) dias, findo o qual<br>serão nomeados no posto de 1º Tenente PM Médico, 1º Tenente PM Dentista, 1º<br>Tenente PM Veterinário e 1º Tenente PM Psicólogo, obedecida a rigorosa ordem<br>de classificação, no estágio, dentro dos Quadros.","comment":""},{"id":20,"cat":"Carreira e ingresso","a":false,"q":"(2026 - EMERSON CASTRO) O ingresso nas graduações de 3º Sargento, Cabos e Soldados dar-se-á por promoção.","ref":"Questão 20 da apostila • Art. 15","law":"Art. 15 - O preenchimento das graduações de 3º Sargento, Cabos e Soldados<br>ocorrerá da seguinte forma:<br><br>I - o ingresso nas graduações dar-se-á por promoção à exceção dos Soldados<br>aos quais se aplica a regra do concurso público. (NR)<br><br>III- o preenchimento das demais graduações far-se-á através de promoções<br>nos termos da legislação específica.","comment":""},{"id":21,"cat":"Carreira e ingresso","a":true,"q":"(2026 - EMERSON CASTRO) Os candidatos selecionados em concurso público para o cargo de formação de Soldado ingressarão na Polícia Militar como aluno, por um período correspondente a duração do curso.","ref":"Questão 21 da apostila • Art. 16","law":"Art. 16. Os candidatos selecionados em concurso público para o cargo de<br>formação de Soldado ingressarão na Polícia Militar como aluno, por um período<br>correspondente a duração do curso.","comment":""},{"id":22,"cat":"Hierarquia e disciplina","a":true,"q":"(2026 - EMERSON CASTRO) A hierarquia e a disciplina são as bases institucionais da Polícia Militar, sendo que a autoridade e a responsabilidade crescem com o grau hierárquico.","ref":"Questão 22 da apostila • Art. 17","law":"Art. 17 A hierarquia e a disciplina são as bases institucionais da Polícia Militar,<br>sendo que a autoridade e a responsabilidade crescem com o grau hierárquico.","comment":""},{"id":23,"cat":"Hierarquia e disciplina","a":false,"q":"Hierarquia é a rigorosa observância e acatamento integral das leis, regulamentos, normas e dispositivos que fundamentam a organização policial militar.","ref":"Questão 23 da apostila • Art. 17","law":"Art. 17 A hierarquia e a disciplina são as bases institucionais da Polícia Militar,<br>sendo que a autoridade e a responsabilidade crescem com o grau hierárquico.<br><br>§ 1º - A HIERARQUIA MILITAR é a ordenação da autoridade em níveis<br>diferentes, observadas a subordinação em diversos postos e graduações que<br>constituem a carreira militar.","comment":""},{"id":24,"cat":"Hierarquia e disciplina","a":true,"q":"(2026 - EMERSON CASTRO) A hierarquia e a disciplina são a base institucional da Polícia Militar. A disciplina e o respeito à hierarquia devem ser mantidos em todas as circunstâncias da vida entre os policiais militares da ativa.","ref":"Questão 24 da apostila • Art. 17, § 3º","law":"Art. 17, § 3º - A disciplina e o respeito à hierarquia devem ser mantidos em<br>todas as circunstâncias, entre militares da ativa, da reserva remunerada e<br>reformados.","comment":"ATENÇÃO! O fato de não constar na questão os militares da reserva<br>remunerada e reformados não a torna errada. Caso a questão falasse em APENAS<br>ou SOMENTE os da ativa, por exemplo, aí sim estaria errado."},{"id":25,"cat":"Hierarquia e disciplina","a":true,"q":"Situação hipotética: Durante um evento festivo de natureza estritamente civil e familiar, um Sargento da reserva remunerada da PM-MA dirigiu-se de forma desrespeitosa e insultuosa a um Major também inativo da corporação. Assertiva: Houve infração aos preceitos institucionais, haja vista que o Estatuto determina expressamente que a disciplina e o respeito à hierarquia devem ser mantidos em todas as circunstâncias, inclusive entre militares da ativa, da reserva remunerada e reformados.","ref":"Questão 25 da apostila • Art. 17, § 3º","law":"Art. 17, § 3º - A disciplina e o respeito à hierarquia devem ser mantidos em<br>todas as circunstâncias, entre militares da ativa, da reserva remunerada e<br>reformados.","comment":""},{"id":26,"cat":"Hierarquia e disciplina","a":false,"q":"(2026 - EMERSON CASTRO) Círculos hierárquicos são âmbitos de convivência entre os militares de categorias diferentes e têm a finalidade de desenvolver o espírito de camaradagem, em ambiente de estima e confiança sem prejuízo do respeito mútuo.","ref":"Questão 26 da apostila • Art. 18","law":"Art. 18 - Círculos hierárquicos são âmbitos de convivência entre militares da<br>mesma categoria e têm a finalidade de desenvolver o espírito de camaradagem<br>em ambiente de estima e confiança, sem prejuízo do respeito mútuo.","comment":""},{"id":27,"cat":"Hierarquia e disciplina","a":false,"q":"Graduação é o grau hierárquico da praça, conferido por ato do Comandante Geral da Policia Militar e confirmado em Carta Patente.","ref":"Questão 27 da apostila • Art. 19","law":"Art. 19 - Os círculos hierárquicos e a escala hierárquica da Policia Militar estão<br>fixados no quadro e parágrafos seguintes:<br><br>§1º - Posto é o grau hierárquico do oficial, conferido por decreto do<br>Governador do Estado e confirmado em Carta Patente.<br><br>§2º - Graduação é o grau hierárquico da praça, conferido por ato do<br>Comandante Geral da Policia Militar.","comment":""},{"id":28,"cat":"Hierarquia e disciplina","a":true,"q":"(2026 - EMERSON CASTRO) Um capitão da PMMA pertence ao círculo dos oficiais intermediários, enquanto um primeiro-tenente pertence ao círculo dos oficiais subalternos.","ref":"Questão 28 da apostila • Art. 19","law":"Art. 19 - Os círculos hierárquicos e a escala hierárquica da Policia Militar estão<br>fixados no quadro e parágrafos seguintes:<br><br>Coronel<br>CÍRCULO DE OFICIAIS<br>Tenente Coronel<br>SUPERIORES<br>Major<br>CÍRCULOS<br>DE            CÍRCULO DE OFICIAIS<br>OFICIAIS                                         Capitão<br>INTERMEDIÁRIOS<br><br>CÍRCULO DE OFICIAIS           1º Tenente<br>SUBALTERNOS                2º Tenente","comment":""},{"id":29,"cat":"Hierarquia e disciplina","a":false,"q":"(2026 - EMERSON CASTRO) Sargentos, cabos e soldados pertencem ao mesmo círculo hierárquico na PMMA.","ref":"Questão 29 da apostila • Art.19","law":"Art.19.<br><br>Subtenente<br><br>CÍRCULO DE SUBTENENTES           1º Sargento<br>E SARGENTOS                 2º Sargento<br><br>3º Sargento<br><br>CÍRCULO DE CABOS E<br>Cabo e Soldado<br>CÍRCULO             SOLDADOS<br>DE<br>PRAÇAS         EXCEPCIONALMENTE OU<br>EM REUNIÕES SOCIAIS,       Alunos do Curso de<br>TEM ACESSO AO CÍRCULO          Formação de<br>DE SUBTENENTES E             Sargentos<br>SARGENTOS<br><br>Alunos do Curso de<br>FREQUENTAM O CÍRCULO<br>Formação de<br>DE CABOS E SOLDADOS<br>Cabos e Soldados","comment":"Conforme vemos abaixo, ainda que todos sejam praças, eles pertencem à<br>círculos diferentes."},{"id":30,"cat":"Hierarquia e disciplina","a":true,"q":"Os Alunos do Curso de Formação de Oficiais, tecnicamente denominados Cadetes, integram o rol das chamadas Praças Especiais e, de acordo com o quadro de círculos, possuem acesso excepcional ou em reuniões sociais ao Círculo de Oficiais.","ref":"Questão 30 da apostila • Art. 19","law":"Art. 19.<br><br>CÍRCULOS           EXCEPCIONALMENTE OU EM<br>DE PRAÇAS        REUNIÕES SOCIAIS, TEM ACESSO          Cadete<br>ESPECIAIS          AO CÍRCULO DE OFICIAIS .","comment":""},{"id":31,"cat":"Hierarquia e disciplina","a":false,"q":"Os Aspirantes-a-Oficial, os Cadetes e os Subtenentes são denominados praças especiais.","ref":"Questão 31 da apostila • Art. 19, § 3º","law":"Art. 19, § 3º - Os Aspirantes-a-Oficial e os Cadetes são denominados Praças<br>Especiais.","comment":""},{"id":32,"cat":"Hierarquia e disciplina","a":true,"q":"Sempre que o policial militar pertencente à reserva remunerada ou reformado fizer uso de seu posto ou de sua graduação, por exemplo, em atividades sociais ou civis, a legislação impõe-lhe o dever de fazer expressa menção à sua situação de inatividade.","ref":"Questão 32 da apostila • Art. 19, § 6º","law":"Art. 19, § 6º - Sempre que o militar da reserva remunerada ou reformado<br>fizer uso do posto ou graduação, deverá fazê-lo mencionando essa situação.","comment":""},{"id":33,"cat":"Hierarquia e disciplina","a":true,"q":"Situação hipotética: Dois militares da ativa ostentam o posto de Capitão PM, tendo sido ambos promovidos exatamente na mesma data, inexistindo precedência funcional estabelecida por lei entre eles. Assertiva: Diante do impasse temporal da promoção, o Estatuto define que a antiguidade subsequente será regulada sucessivamente pela precedência nos graus hierárquicos anteriores, pela data de ingresso na Corporação e, esgotados os critérios, pela data de nascimento.","ref":"Questão 33 da apostila • Art. 21","law":"Art. 21 - A antiguidade no posto ou graduação será regulada:<br><br>I- pela data da promoção;<br><br>II- pela precedência sucessiva dos graus hierárquicos anteriores;<br><br>III- pela data do ingresso na Corporação;<br><br>IV- pela data de nascimento.","comment":""},{"id":34,"cat":"Hierarquia e disciplina","a":false,"q":"Nos casos de nomeação decorrente de concurso público ou declaração de Aspirante-a-Oficial, prevalecerá, para absoluto efeito de aferição de antiguidade na escala hierárquica, apenas a ordem de classificação final obtida pelo militar no respectivo curso de formação.","ref":"Questão 34 da apostila • Art. 21, § 1º","law":"Art. 21, § 1º - Nos casos de nomeação mediante concurso, de declaração de<br>Aspirante-a-Oficial, de promoção à graduação de Terceiro-Sargento e Cabo e de<br>incorporação de Soldado, prevalecerá, para efeito de antiguidade, a ordem de<br>classificação obtida no respectivo curso ou concurso.","comment":""},{"id":35,"cat":"Hierarquia e disciplina","a":false,"q":"No primeiro dia do Curso de Formação de Oficiais da PMMA o Cadete do 1º ano, Fabiano, deu uma ordem legal ao Subtenente Armando, o qual disse ao Cadete que não cumpriria a ordem tendo em vista que um Cadete em seu primeiro dia de formação não é superior hierárquico a um Subtenente. O comentário do Subtenente está correto, pois encontra amparo no Estatuto dos Policiais e Bombeiros Militares do Maranhão.","ref":"Questão 35 da apostila • Art. 22","law":"Art. 22. A precedência entre as praças especiais e as demais praças é assim<br>definida:<br><br>I- os Aspirantes-a-Oficial são hierarquicamente superiores às demais praças;<br><br>II- os CADETES são hierarquicamente superiores aos Subtenentes;<br><br>III- os Alunos do Curso de Formação de Sargentos, têm precedência sobre os<br>Cabos;<br><br>IV- os Alunos do Curso de Formação de Cabos têm precedência sobre os<br>demais Soldados.","comment":""},{"id":36,"cat":"Hierarquia e disciplina","a":false,"q":"Os Cadetes são declarados Aspirantes-a-oficial por decreto do Governador do Estado.","ref":"Questão 36 da apostila • Art. 24","law":"Art. 24 - Os Cadetes são declarados Aspirantes-a-Oficial pelo Comandante-<br>Geral da Polícia Militar do Maranhão, observado o disposto no parágrafo 2º do art.<br>19 desta Lei.","comment":""},{"id":37,"cat":"Hierarquia e disciplina","a":false,"q":"(2026 - EMERSON CASTRO) Os Cadetes são promovidos a Aspirantes-a-Oficial pelo Comandante-Geral da Polícia Militar do Maranhão, observadas as disposições legais.","ref":"Questão 37 da apostila • Art. 24","law":"Art. 24 - Os Cadetes são DECLARADOS Aspirantes-a-Oficial pelo<br>Comandante-Geral da Polícia Militar do Maranhão, observado o disposto no<br>parágrafo 2º do art. 19 desta Lei.","comment":""},{"id":38,"cat":"Cargo e função policial-militar","a":false,"q":"O cargo policial-militar, caracterizado como aquele criado por lei e devidamente especificado nos Quadros de Organização, pode ser legalmente exercido tanto por policiais-militares da ativa quanto por militares inativos em regime de contratação temporária civil.","ref":"Questão 38 da apostila • Art. 25","law":"Art. 25 - Cargo policial-militar é aquele criado por lei, e que só pode ser<br>exercido por policial-militar em serviço ATIVO.<br><br>§ 1º - O cargo policial militar a que se refere este artigo é o que se encontra<br>especificado nos Quadros de Organização, caracterizado ou definido como tal em<br>outras disposições legais.","comment":""},{"id":39,"cat":"Cargo e função policial-militar","a":true,"q":"Situação hipotética: Determinado cargo de provimento em comissão na estrutura interna do Estado-Maior da PM-MA teve seu titular exonerado, restando o posto desocupado por trinta dias até a indicação de um substituto. Assertiva: À luz do Estatuto, considera-se o cargo policial-militar formalmente vago a partir do momento em que o militar exonerado o deixa, até que outro tome posse.","ref":"Questão 39 da apostila • Art. 27","law":"Art. 27 - O cargo policial-militar é considerado vago a partir de sua criação e<br>até que um policial-militar tome posse ou desde o momento em que o policial-<br>militar exonerado que foi dispensado o deixe, até que outro policial-militar tome<br>posse.","comment":""},{"id":40,"cat":"Cargo e função policial-militar","a":true,"q":"(2026 - EMERSON CASTRO) O cargo policial-militar é também considerado vago caso os seus ocupantes tenham falecido, ou sido considerados extraviados ou desertores.","ref":"Questão 40 da apostila • Art. 27","law":"Art. 27 - O cargo policial-militar é considerado vago a partir de sua criação e<br>até que um policial-militar tome posse ou desde o momento em que o policial-<br>militar exonerado que foi dispensado o deixe, até que outro policial-militar tome<br>posse.<br><br>Parágrafo único - Consideram-se também vagos os cargos policiais-militares<br>cujo os ocupantes:<br><br>a) tenham falecido;<br><br>b) tenham sido considerados extraviados;<br><br>c) tenham sido considerados desertores.","comment":""},{"id":41,"cat":"Cargo e função policial-militar","a":true,"q":"Situação hipotética: O Governador do Maranhão deseja escolher o novo Comandante-Geral da PM-MA e cogita nomear um Tenente-Coronel da ativa de reputação ilibada. Assertiva: Essa escolha viola o comando expresso do Estatuto, o qual determina que o Comandante-Geral deve ser escolhido obrigatoriamente dentre Oficiais da ativa do último posto do Quadro de Combatentes (Coronel QOPM).","ref":"Questão 41 da apostila • Art. 31","law":"Art. 31 - O Comandante-Geral da Polícia Militar será nomeado pelo<br>Governador do Estado, escolhido dentre Oficiais da ativa do último posto do<br>Quadro de Combatentes, obedecido também o que estabelece a legislação federal<br>em vigor.","comment":""},{"id":42,"cat":"Cargo e função policial-militar","a":false,"q":"Situação hipotética: Petronio é policial militar do Maranhão e foi nomeado pelo Comandante Geral da PMMA para o cargo de Subchefe do Estado-Maior. Assertiva: Podemos afirmar que a nomeação está correta e que Petronio, obrigatoriamente, é um Coronel QOPM da ativa da Corporação, tendo em vista que essa é uma exigência do referido cargo.","ref":"Questão 42 da apostila • Art. 32","law":"Art. 32 - O cargo de chefe do estado-maior, exercido cumulativamente com funções<br>de subcomandante, e o cargo de subchefe do estado-maior serão exercidos<br>obrigatoriamente por coronéis qopm da ativa da corporação, nomeados pelo governador<br>do estado. (Revogado pela Medida Provisória nº 543, de 24 de março de 2026)","comment":"Independente da forma que está escrito, esse item está errado, uma vez que o<br>artigo 32, que trata sobre esse tema, foi revogado."},{"id":43,"cat":"Cargo e função policial-militar","a":false,"q":"(2026 - EMERSON CASTRO) Na ausência ou falta comprovada de militar devidamente qualificado para o exercício de uma determinada função institucional, a legislação autoriza que seja designado para o seu desempenho outro militar de posto ou graduação inferior, independentemente da linha de precedência hierárquica.","ref":"Questão 43 da apostila • Art. 34","law":"Art. 34 - Na falta de militar qualificado para a função, poderá ser designado<br>para o exercício da mesma outro militar de posto ou graduação inferior, obedecida<br>a precedência hierárquica.","comment":""},{"id":44,"cat":"Cargo e função policial-militar","a":true,"q":"(2026 - EMERSON CASTRO) O 1º Tenente PM Beraldo, lotado no BPCHOQUE da PMMA, foi convocado para ministrar instruções na Academia Militar das Agulhas Negras (AMAN). Nesta situação, Beraldo deverá ser considerado no exercício de função policial-militar enquanto durar a convocação como instrutor na AMAN.","ref":"Questão 44 da apostila • Art. 35","law":"Art. 35 - São considerados no exercício de função policial-militar, os militares<br>da ativa que se encontrarem nas seguintes situações:<br><br>II- os de Instrutor ou aluno de estabelecimento de ensino das Forças Armadas<br>ou de outras corporações militares no País ou no exterior;","comment":""},{"id":45,"cat":"Valor, ética e deveres","a":false,"q":"Amar a verdade e a responsabilidade como fundamentos da dignidade pessoal é uma das manifestações essenciais de valor policial-militar.","ref":"Questão 45 da apostila • Art. 40 / Art. 39","law":"Art. 40 – ... com observância dos seguintes PRECEITOS DA ÉTICA policial-<br>militar:<br><br>I- AMAR A VERDADE E A RESPONSABILIDADE COMO FUNDAMENTOS DA<br>DIGNIDADE PESSOAL;<br><br>Art. 39 - Manifestações essenciais do valor policial-militar:<br><br>q o sentimento de servir à comunidade, traduzido pela vontade inabalável de<br>cumprir o dever e pelo integral devotamento à preservação da ordem pública,<br>mesmo com o risco da própria vida;<br>q o civismo e o culto às tradições históricas;<br><br>q a fé na elevada missão da Polícia Militar;<br><br>q o espírito de corpo, o orgulho do militar pela organização militar onde<br>serve;<br>q o amor à profissão militar e o entusiasmo com que é exercida; e<br><br>q o aprimoramento técnico-profissional.","comment":""},{"id":46,"cat":"Valor, ética e deveres","a":true,"q":"(2026 - EMERSON CASTRO) Um Coronel PMMA deve abster-se de fazer uso do posto ou graduação para obter facilidades pessoais de qualquer natureza ou para encaminhar negócios particulares ou de terceiros.","ref":"Questão 46 da apostila • Art. 40","law":"Art. 40 - O sentimento do dever, a dignidade policial-militar e do decoro da<br>classe impõem, a cada um dos integrantes da Polícia Militar, conduta moral e<br>profissional irrepreensíveis, com observância dos seguintes preceitos da ética<br>policial-militar:<br><br>XVI- abster-se de fazer uso do posto ou graduação para obter facilidades<br>pessoais de qualquer natureza ou para encaminhar negócios particulares ou de<br>terceiros;","comment":""},{"id":47,"cat":"Valor, ética e deveres","a":false,"q":"(2026 - EMERSON CASTRO) Segundo os preceitos da ética, o policial militar deve ser justo e parcial no julgamento dos atos e na apreciação do mérito dos subordinados.","ref":"Questão 47 da apostila • Art. 40","law":"Art. 40 - O sentimento do dever, a dignidade policial-militar e do decoro da<br>classe impõem, a cada um dos integrantes da Polícia Militar, conduta moral e<br>profissional irrepreensíveis, com observância dos seguintes preceitos da ética<br>policial-militar:<br><br>V- ser justo e imparcial no julgamento dos atos e na apreciação do mérito dos<br>subordinados;","comment":""},{"id":48,"cat":"Valor, ética e deveres","a":true,"q":"(2026 - EMERSON CASTRO) É vedado ao militar estadual da ativa desenvolver atividade comercial, tomar parte na administração ou gerência de sociedade ou dela ser sócio, exceto na situação em que ele seja acionista ou cotista em sociedade anônima ou por quotas de responsabilidade limitada.","ref":"Questão 48 da apostila • Art. 41","law":"Art. 41 - Ao policial-militar da ativa, ressalvado o disposto no § 2º deste artigo<br>é vedado comerciar ou tomar parte na administração ou gerência de sociedade ou<br>dela ser sócio ou participar, exceto como acionista ou quotista em sociedade<br>anônima ou por quotas de responsabilidade limitada.","comment":""},{"id":49,"cat":"Valor, ética e deveres","a":false,"q":"(2026 - EMERSON CASTRO) Os cabos e soldados auxiliam e complementam as atividades dos oficiais, no adestramento e no emprego dos meios, na administração ou na execução de atividades de Polícia Ostensiva.","ref":"Questão 49 da apostila • Art. 50, § 2º","law":"Art. 50, § 2º - Os Subtenentes e Sargentos auxiliam e complementam as atividades dos Oficiais, quer no adestramento e no emprego dos meios, quer na instrução e na administração ou na execução de atividades de Polícia Ostensiva.<br>Os Cabos e Soldados são, essencialmente, os elementos de execução e deverão pautar-se pelo conhecimento das normas necessárias à execução dos serviços e das missões que lhes forem atribuídas.","comment":""},{"id":50,"cat":"Valor, ética e deveres","a":true,"q":"Considera-se a violação dos preceitos da ética policial-militar tão mais grave quanto mais elevado for o grau hierárquico de quem a cometer.","ref":"Questão 50 da apostila • Art. 55","law":"Art. 55 - A violação dos deveres e das obrigações policiais-militares constituirá<br>crime ou transgressão disciplinar conforme dispuser a legislação ou regulamentos<br>específicos.<br><br>§1º - A violação dos preceitos da ética policial-militar é tão mais grave quanto<br>mais elevado for o grau hierárquico de quem cometer.<br><br>§2º - No concurso de crime militar e de transgressão disciplinar será aplicada<br>somente a pena relativa ao crime.","comment":""},{"id":51,"cat":"Disciplina e Conselhos","a":false,"q":"(2026 - EMERSON CASTRO) Um cabo da PMMA cometeu uma transgressão disciplinar grave que teve grande repercussão na cidade de Pinheiro, onde serve no 10º BPM. Nesta situação, o cabo poderá ser condenado a pena disciplinar de prisão de 30 (trinta) a 60 (sessenta) dias.","ref":"Questão 51 da apostila • Art. 59, § 1º","law":"Art. 59, § 1º - As penas disciplinares de detenção ou prisão não podem<br>ultrapassar trinta dias.","comment":""},{"id":52,"cat":"Disciplina e Conselhos","a":false,"q":"Marcus Paulo, tenente da Polícia Militar, é presumivelmente incapaz de permanecer como Policial-Militar da ativa, logo, será, na forma da legislação específica, submetido a Conselho de Disciplina.","ref":"Questão 52 da apostila • Art. 60","law":"Art. 60 - O oficial presumivelmente incapaz de permanecer como policial -<br>militar da ativa será submetido a CONSELHO DE JUSTIFICAÇÃO na forma prevista<br>na legislação específica e peculiar.","comment":""},{"id":53,"cat":"Disciplina e Conselhos","a":true,"q":"O oficial, presumivelmente incapaz de permanecer como policial militar da ativa, será submetido a conselho de justificação na forma prevista na legislação específica e peculiar. Tal conselho, também poderá ser aplicado aos Oficiais da reserva remunerada e reformados.","ref":"Questão 53 da apostila • Art. 60","law":"Art. 60 - O oficial presumivelmente incapaz de permanecer como policial -<br>militar da ativa será submetido a Conselho de Justificação na forma prevista na<br>legislação específica e peculiar.<br><br>§ 3º - O Conselho de Justificação também poderá ser aplicado aos oficiais da<br>reserva remunerada e reformados.","comment":""},{"id":54,"cat":"Disciplina e Conselhos","a":true,"q":"(2026 - EMERSON CASTRO) O Aspirante-a-Oficial PM Gregório, do 12º BPM – ESTREITO, por ter cometido diversas infrações disciplinares, demonstrou não reunir condições de permanecer na ativa e será submetido a Conselho de Disciplina. Nessa situação, o mesmo será afastado das atividades que estiver exercendo.","ref":"Questão 54 da apostila • Art. 61","law":"Art. 61 - O Aspirante-a-Oficial PM, bem como as praças com estabilidade<br>assegurada, presumivelmente incapazes de permanecerem como policiais-<br>militares da ativa, serão submetidos a Conselho de Disciplina, na forma da<br>legislação específica e peculiar.<br><br>§ 1º - O Aspirante-a-Oficial PM e as praças com estabilidade assegurada, ao<br>serem submetidas a Conselho de Disciplina, serão afastados das atividades que<br>estiverem exercendo.","comment":""},{"id":55,"cat":"Disciplina e Conselhos","a":false,"q":"Compete ao Conselho Superior de Polícia julgar, em primeira instância, os processos oriundos dos Conselhos de Disciplina, convocados no âmbito da Corporação.","ref":"Questão 55 da apostila • Art. 61","law":"Art. 61 - O Aspirante-a-Oficial PM, bem como as praças com estabilidade<br>assegurada, presumivelmente incapazes de permanecerem como policiais-<br>militares da ativa, serão submetidos a Conselho de Disciplina, na forma da<br>legislação específica e peculiar.<br><br>§ 2º - Compete ao Conselho Superior de Polícia julgar, em última instância,<br>os processos oriundos dos conselhos de Disciplina, convocados no âmbito da<br>Corporação.","comment":""},{"id":56,"cat":"Direitos, recursos e promoções","a":true,"q":"São direitos dos policiais-militares, entre outros, nas condições ou nas limitações impostas pela legislação e regulamentação específica e peculiar: a pensão por morte, aos seus dependentes, de acordo com o estabelecido em lei e a transferência para a reserva remunerada, a pedido.","ref":"Questão 56 da apostila • Art. 62","law":"Art. 62 - São direitos dos policiais-militares:<br><br>III- nas condições ou nas limitações impostas pela legislação e<br>regulamentação específica e peculiar:<br><br>f) a pensão por morte, aos seus dependentes, de acordo com o estabelecido<br>em Lei;<br><br>h) a transferência, a pedido, para a reserva remunerada;","comment":""},{"id":57,"cat":"Direitos, recursos e promoções","a":false,"q":"(2026 - EMERSON CASTRO) A praça adquire estabilidade com, no mínimo, três anos de tempo de efetivo serviço militar estadual.","ref":"Questão 57 da apostila • Art. 62","law":"Art. 62 - São direitos dos policiais-militares:<br><br>III- nas condições ou nas limitações impostas pela legislação e<br>regulamentação específica e peculiar:<br><br>a) a estabilidade, quando praças, com 5 anos de efetivo exercício.","comment":""},{"id":58,"cat":"Direitos, recursos e promoções","a":false,"q":"É vedada ao militar estadual que se julgar prejudicado ou ofendido por qualquer ato administrativo ou disciplinar de superior hierárquico a interposição de recurso administrativo. Caso pretenda dirigir-se ao Poder Judiciário, deverá comunicar, por escrito e antecipadamente, esta iniciativa à autoridade a qual estiver subordinada.","ref":"Questão 58 da apostila • Art. 63","law":"Art. 63 - O Servidor militar que se julgar prejudicado ou ofendido por qualquer<br>ato administrativo ou disciplinar de superior hierárquico poderá recorrer ou<br>interpor pedido de reconsideração, queixa ou representação, segundo legislação<br>vigente na Corporação.<br><br>§1º - O direito de recorrer na esfera administrativa prescreverá:<br><br>I- em 30 (trinta) dias a contar do recebimento da comunicação oficial, quando<br>se tratar de composição de Quadro de Acesso para promoção;<br><br>II- em 120 (cento e vinte) dias corridos, nos demais casos.<br><br>§2º - O pedido de reconsideração, a queixa a representação não podem ser<br>feitos coletivamente.<br><br>§3º - O militar da ativa que se dirigir ao Poder Judiciário deverá comunicar,<br>antecipadamente, esta iniciativa à autoridade a que estiver subordinado.","comment":""},{"id":59,"cat":"Direitos, recursos e promoções","a":false,"q":"(2026 - EMERSON CASTRO) Embora seja permitida a sindicalização do militar estadual, o mesmo está proibido de fazer greve.","ref":"Questão 59 da apostila • Art. 64","law":"Art. 64<br><br>§ 2º - O militar, enquanto em atividade, não pode estar filiado a partido<br>político.<br><br>§ 3º - Ao militar são proibidas a sindicalização e greve.","comment":""},{"id":60,"cat":"Direitos, recursos e promoções","a":false,"q":"(2026 - EMERSON CASTRO) O militar alistável é elegível e caso ele conte mais de 05 (cinco) anos de serviço, será agregado pela autoridade superior e, se eleito, passará automaticamente, no ato da diplomação, para a inatividade.","ref":"Questão 60 da apostila • Art. 64","law":"Art. 64 - São alistáveis, como eleitores, todos os policiais-militares.<br><br>§ 1º - Os militares alistáveis são elegíveis, atendidas às seguintes condições:<br><br>I- se contar menos de 10 (dez) anos de serviço, deverá afastar-se da atividade.<br><br>II- se contar mais de 10 (dez) anos de serviço, será agregado pela autoridade<br>superior, e, se eleito, passará automaticamente, no ato da diplomação, para a<br>inatividade.","comment":""},{"id":61,"cat":"Direitos, recursos e promoções","a":true,"q":"(2026 - EMERSON CASTRO) O militar, enquanto em atividade, não pode estar filiado a partido político.","ref":"Questão 61 da apostila • Art. 64, § 2º","law":"Art. 64, § 2º - O militar, enquanto em atividade, não pode estar filiado a<br>partido político.","comment":""},{"id":62,"cat":"Direitos, recursos e promoções","a":true,"q":"(2026 - EMERSON CASTRO) O planejamento da carreira dos oficiais e das praças é atribuição do Comando-Geral da Polícia Militar, enquanto que a regulamentação da concessão das férias anuais, compete ao Comandante Geral da Polícia Militar.","ref":"Questão 62 da apostila • Art. 77, § 1º / Art. 80, § 2º","law":"Art. 77, § 1º - O planejamento da carreira dos oficiais e das praças,<br>obedecida a legislação pertinente a que se refere este artigo, é atribuição do<br>Comando-Geral da polícia Militar.<br><br>Art. 80, § 2º - Compete ao Comandante-Geral da Polícia Militar a<br>normatização da concessão de férias anuais.","comment":""},{"id":63,"cat":"Direitos, recursos e promoções","a":false,"q":"As promoções serão efetuadas pelos critérios de antiguidade, merecimento, tempo de serviço, por bravura e “post mortem”, mediante ato do Governador do Estado para Oficiais e do Secretário de Estado da Segurança Pública para praças. Em casos extraordinários poderá haver promoção em ressarcimento de preterição.","ref":"Questão 63 da apostila • Art. 78","law":"Art. 78 - As promoções serão efetuadas pelos critérios de antiguidade,<br>merecimento, tempo de serviço, por bravura, post mortem e a promoção por<br>completar os requisitos para transferência a pedido ou compulsória, mediante ato<br><br>do Governador do Estado para oficiais e do COMANDANTE-GERAL para praças.<br>(Alterado pela Medida Provisória nº 542, de 24 de março de 2026)<br><br>§1º - Em casos extraordinários poderá haver promoção em ressarcimento de<br>preterição.","comment":""},{"id":64,"cat":"Direitos, recursos e promoções","a":false,"q":"As promoções dos policiais militares, sejam praças ou oficiais, serão realizadas duas vezes por ano, em agosto e dezembro, sendo que não haverá promoção de policial-militar por ocasião de sua transferência para a reserva remunerada ou por ocasião de sua reforma.","ref":"Questão 64 da apostila • Art. 79 / Art. 79-A","law":"Art. 79 - Não haverá promoção de policial-militar por ocasião de sua<br>transferência para a reserva remunerada ou por ocasião de sua reforma.<br><br>Art. 79-A - As promoções dos militares estaduais ocorrerão anualmente nos<br>meses de março, agosto e dezembro. (Alterado pela Medida Provisória nº 542, de<br>24 de março de 2026)","comment":""},{"id":65,"cat":"Afastamentos, dependentes e prerrogativas","a":false,"q":"Os militares têm direito a períodos de afastamento total do serviço e instrução. No caso do luto, em decorrência de falecimento dos avós, esse período é de oito dias, enquanto que por motivo de instalação é de até dez dias.","ref":"Questão 65 da apostila • Art. 84","law":"Art. 84 - Períodos de afastamento total do serviço:<br>NÚPCIAS: 8 (oito) dias.<br>LUTO: 8 (oito) dias, por falecimento de cônjuge ou companheiro, pai, madrasta, padrasto, filho, enteado, menor sob sua guarda ou tutela e irmãos.<br>INSTALAÇÃO: até 10 (dez) dias.<br>TRÂNSITO: até 30 (trinta) dias.","comment":""},{"id":66,"cat":"Afastamentos, dependentes e prerrogativas","a":true,"q":"(2026 - EMERSON CASTRO) Um soldado da PMMA em decorrência de falecimento do seu irmão tem direito a afastar-se do serviço pelo período de oito dias por motivo de luto.","ref":"Questão 66 da apostila • Art. 84","law":"Art. 84 - Períodos de afastamento total do serviço:<br>LUTO: 8 (oito) dias, por falecimento de cônjuge ou companheiro, pai, madrasta, padrasto, filho, enteado, menor sob sua guarda ou tutela e irmãos.","comment":""},{"id":67,"cat":"Afastamentos, dependentes e prerrogativas","a":true,"q":"(2026 - EMERSON CASTRO) Estela é solteira, tem 20 anos de idade, não é estudante e é filha adotiva de um soldado da PMMA. Nessa situação, Estela deve ser considerada dependente de seu pai, para efeito de percepção","ref":"Questão 67 da apostila • Art. 87","law":"Art. 87 - Consideram-se dependentes econômicos para efeito de percepção<br>do salário-família:<br><br>I- o cônjuge ou companheiro (a);<br><br>II- os filhos, inclusive os enteados e adotivos até 21 (vinte e um) anos de<br>idade ou, se estudante, até 24 (vinte e quatro) anos ou, se inválido, de qualquer<br>idade;<br><br>III- a mãe e o pai sem economia própria.","comment":""},{"id":68,"cat":"Afastamentos, dependentes e prerrogativas","a":false,"q":"(2026 - EMERSON CASTRO) A 3º Sargento PM Jeisa adotou uma criança de 10 anos de idade. Tendo em vista a idade da criança, será concedida a Jeisa licença-maternidade não-remunerada pelo prazo de 180 (cento e oitenta) dias.","ref":"Questão 68 da apostila • Art. 97","law":"Art. 97 - A licença-maternidade será concedida pelo prazo de 180 (cento e<br>oitenta) dias, SEM prejuízo da remuneração.<br><br>Parágrafo único. À militar estadual que adotar ou obtiver guarda judicial<br>para fins de adoção serão concedidos cento 180 (cento e oitenta) dias de licença<br>remunerada, a partir da adoção ou concessão da guarda, independentemente da<br>idade da criança.","comment":""},{"id":69,"cat":"Afastamentos, dependentes e prerrogativas","a":true,"q":"Pelo nascimento ou adoção de filhos, o militar terá direito à licença-paternidade pelo prazo de 5 (cinco) dias consecutivos, contados a partir do nascimento ou da adoção da criança, podendo esse prazo ser prorrogado por 15 (quinze) dias.","ref":"Questão 69 da apostila • Art. 98","law":"Art. 98.<br><br>§ 3º Pelo nascimento ou adoção de filhos, o militar terá direito à licença-<br>paternidade pelo prazo de 5 (cinco) dias consecutivos, contados a partir do<br>nascimento ou da adoção da criança, podendo esse prazo ser prorrogado por 15<br>(quinze) dias, conforme as seguintes regras:<br><br>I- o interessado na prorrogação deverá apresentar requerimento junto à<br>Secretaria de Estado da Gestão e Previdência no prazo de 2 (dois) dias após o<br>parto ou adoção, comprovando sua participação em atividade ou programa de<br>paternidade responsável, promovido pela Secretaria de Estado da Gestão e<br>Previdência.<br><br>II- no período da prorrogação, o policial não poderá exercer nenhuma outra<br>atividade remunerada e deverá manter a criança sob seus cuidados.","comment":""},{"id":70,"cat":"Afastamentos, dependentes e prerrogativas","a":true,"q":"Conforme as prerrogativas asseguradas pelo Estatuto, o policial-militar que sofrer condenação a pena privativa de liberdade individual cumprirá a sanção penal exclusivamente em estabelecimento prisional militar (Organização Policial Militar), cujo comandante, chefe ou diretor possua precedência hierárquica sobre o apenado.","ref":"Questão 70 da apostila • Art. 99","law":"Art. 99 - As prerrogativas dos policiais-militares são constituídas pelas honras,<br>de dignidade e distinção devidas aos graus hierárquicos e cargos, e são assim<br>especificados:<br><br>III- cumprimento de pena privativa da liberdade somente em Organização<br>Policial Militar, cujo comandante, chefe ou diretor tenha precedência hierárquica<br>sobre o apenado;","comment":""},{"id":71,"cat":"Afastamentos, dependentes e prerrogativas","a":true,"q":"Situação hipotética: O Cabo Lima foi preso em flagrante pela prática de um crime comum. A autoridade policial civil lavrou o procedimento e manteve o militar detido na cela comum da delegacia de bairro por cinco dias para a realização de diligências complementares. Assertiva: Houve ilegalidade na conduta da autoridade policial, pois o Estatuto determina que o militar em flagrante só pode ser detido na delegacia pelo tempo estritamente necessário à lavratura do flagrante, devendo ser imediatamente apresentado à autoridade militar mais próxima.","ref":"Questão 71 da apostila • Art. 100","law":"Art. 100 - O policial-militar só poderá ser preso por autoridade policial em<br>caso de flagrante delito.<br><br>§ 1º - Quando se der o caso previsto neste artigo, o militar só poderá ser<br>detido na delegacia ou posto policial durante o tempo necessário à lavratura do<br>flagrante, imediatamente apresentado à autoridade militar mais próxima.","comment":""},{"id":72,"cat":"Agregação, ausência e desaparecimento","a":false,"q":"(2026 - EMERSON CASTRO) Agregação é a situação em que o militar estadual em serviço ativo deixa de ocupar vaga na escala hierárquica do seu quadro, nela permanecendo sem número. O policial militar deve ser agregado quando for afastado temporariamente do serviço por motivo de haver ultrapassado um ano contínuo OU NÃO de licença para tratamento de saúde própria.","ref":"Questão 72 da apostila • Art. 106","law":"Art. 106 - Agregação é a situação na qual o policial-militar da ativa deixa de<br>ocupar vaga na escala hierárquica do seu quadro, nela permanecendo sem<br>número.<br><br>§ 1º - O policial-militar deve ser agregado quando:<br><br>I- for afastado temporariamente do serviço por motivo de:<br><br>(...)<br><br>c) haver ultrapassado um ano contínuo de licença para tratamento de saúde<br>própria;","comment":""},{"id":73,"cat":"Agregação, ausência e desaparecimento","a":true,"q":"O policial-militar deve ser agregado, entre outras situações, quando for afastado temporariamente do serviço por motivo de ter sido condenado à pena restritiva de liberdade superior a 02 (dois) anos, por sentença transitada em julgado, desde que não seja beneficiado por livramento condicional, enquanto durar a sua execução.","ref":"Questão 73 da apostila • Art. 106","law":"Art. 106 -<br><br>§1º - O policial-militar deve ser agregado quando:<br><br>I- for afastado temporariamente do serviço por motivo de:<br><br>(...)<br><br>i) ter sido condenado à pena restritiva de liberdade superior a 02 (dois) anos,<br>por sentença transitada em julgado, desde que não seja beneficiado por livramento<br>condicional, enquanto durar a sua execução;<br><br>j) ter sido condenado à pena restritiva de liberdade superior a 06 (seis) meses,<br>por sentença transitada em julgado, enquanto dura a execução, ou até ser<br>declarado indigno de pertencer à Polícia Militar ou com ela incompatível;<br><br>(...)","comment":""},{"id":74,"cat":"Agregação, ausência e desaparecimento","a":true,"q":"(2026 - EMERSON CASTRO) Agregação é a situação em que o militar estadual em serviço ativo deixa de ocupar vaga na escala hierárquica do seu quadro, nela permanecendo sem número. Ocorre agregação quando o militar afastar-se das funções policiais militares para integrar, exclusivamente, diretoria de entidade representativa de classe, clube ou associação policial militar.","ref":"Questão 74 da apostila • Art. 106","law":"Art. 106 - Agregação é a situação na qual o policial-militar da ativa deixa de<br>ocupar vaga na escala hierárquica do seu quadro, nela permanecendo sem<br>número.<br><br>§ 1º - O policial-militar deve ser agregado quando:<br><br>I- for afastado temporariamente do serviço por motivo de:<br><br>p) afastar-se das funções policiais militares para integrar, exclusivamente,<br>diretoria de entidade representativa de classe, clube ou associação policial militar.","comment":""},{"id":75,"cat":"Agregação, ausência e desaparecimento","a":true,"q":"(2026 - EMERSON CASTRO) Maria Joaquina, Major PM do Estado do Maranhão, exerce suas atividades no 3º BPM, situado em Imperatriz e sem estar em qualquer tipo de licença ou férias, ausentou-se da OPM onde serve por 36 horas. Nessa situação, Maria Joaquina é considerada ausente.","ref":"Questão 75 da apostila • Art. 111","law":"Art. 111 - É considerado ausente o militar que por mais de 24 (vinte quatro)<br>horas consecutivas:<br><br>I- deixar de comparecer à sua Organização Policial-Militar sem comunicar<br>qualquer motivo de impedimento;<br><br>II- ausentar-se, sem licença, da Organização Policial-Militar onde deve<br>permanecer;","comment":"A questão fala que ela se ausentou da OPM onde serve por 36 horas, que é<br>acima de 24h, então, ela será considerada ausente mesmo conforme vemos no<br>artigo 111, abaixo:"},{"id":76,"cat":"Agregação, ausência e desaparecimento","a":true,"q":"(2026 - EMERSON CASTRO) João é soldado PM do Estado do Maranhão e sem estar em qualquer tipo de licença ou férias, ausentou-se da OPM onde serve por quatro dias. Nessa situação, João é considerado ausente.","ref":"Questão 76 da apostila • Art. 111","law":"Art. 111 - É considerado ausente o militar que por mais de 24 (vinte quatro)<br>horas consecutivas:<br><br>I- deixar de comparecer à sua Organização Policial-Militar sem comunicar<br>qualquer motivo de impedimento;<br><br>II- ausentar-se, sem licença, da Organização Policial-Militar onde deve<br>permanecer;","comment":""},{"id":77,"cat":"Agregação, ausência e desaparecimento","a":true,"q":"Nos casos em que não houver indícios de deserção, será considerado desaparecido, o militar da ativa que, no desempenho de qualquer serviço, em viagens, em operações militares ou em caso de calamidade pública, tiver paradeiro ignorado por mais de 08 (oito) dias consecutivos.","ref":"Questão 77 da apostila • Art. 113","law":"Art. 113 - É considerado DESAPARECIDO o militar da ativa que, no<br>desempenho de qualquer serviço, em viagens, em operações militares ou em caso<br>de calamidade pública, tiver paradeiro ignorado por mais de 08 (oito) dias<br>consecutivos.<br><br>Parágrafo único - A situação de desaparecido só será considerada quando<br>não houver indícios de deserção.","comment":""},{"id":78,"cat":"Agregação, ausência e desaparecimento","a":false,"q":"(2026 - EMERSON CASTRO) Será oficialmente considerado extraviado o militar estadual da ativa que, no desempenho de qualquer serviço, em viagem, em operações militares estaduais ou em casos de calamidade pública, tiver paradeiro ignorado, sem indícios de deserção, por mais de oito dias consecutivos.","ref":"Questão 78 da apostila • Art. 113 / Art. 114","law":"Art. 113 - É considerado DESAPARECIDO o militar da ativa que, no<br>desempenho de qualquer serviço, em viagens, em operações militares ou em caso<br>de calamidade pública, tiver paradeiro ignorado por mais de 08 (oito) dias<br>consecutivos.<br><br>Parágrafo único - A situação de desaparecido só será considerada quando<br>não houver indícios de deserção.<br><br>Art. 114 - O militar que, na forma do artigo anterior, permanecer<br>desaparecido por mais de 30 (trinta) dias, será oficialmente considerado<br>extraviado.","comment":""},{"id":79,"cat":"Agregação, ausência e desaparecimento","a":false,"q":"(2026 - EMERSON CASTRO) A transferência para a reserva remunerada ou a reforma isenta o militar da indenização dos prejuízos causados à Fazenda Estadual ou a terceiros, nem do pagamento das pensões decorrentes de sentença judicial.","ref":"Questão 79 da apostila • Art. 116","law":"Art. 116 - A transferência para a reserva remunerada ou a reforma NÃO<br>isenta o militar da indenização dos prejuízos causados à Fazenda Estadual ou a<br>terceiros, nem do pagamento das pensões decorrentes de sentença judicial.","comment":""},{"id":80,"cat":"Reserva, reforma e demissão","a":true,"q":"Um major da polícia militar será compulsoriamente transferido para a reserva remunerada quando atingir a idade limite de 65 (sessenta e cinco) anos.","ref":"Questão 80 da apostila • Art. 120","law":"Art. 120 - O policial-militar será compulsoriamente transferido para a<br>RESERVA REMUNERADA quando:<br><br>I- atingir as seguintes idades limites:<br><br>a) Para os OFICIAIS:<br><br>1. Coronel: 67 (sessenta e sete) anos;<br><br>2. DEMAIS POSTOS: 65 (sessenta e cinco) anos.<br><br>c) Para PRAÇAS: 65 (sessenta e cinco) anos.","comment":""},{"id":81,"cat":"Reserva, reforma e demissão","a":false,"q":"(2026 - EMERSON CASTRO) A Subtenente PM Beatriz, do 15º BPM (Bacabal-MA), completou 62 anos de idade e portanto, deverá ser compulsoriamente transferida para a reserva remunerada.","ref":"Questão 81 da apostila • Art. 120","law":"Art. 120 - O policial-militar será compulsoriamente transferido para a reserva<br>remunerada quando:<br><br>I- atingir as seguintes idades limites:<br><br>a) Para Oficiais:<br><br>1. Coronel: 67 (sessenta e sete) anos;<br><br>2. Demais postos: 65 (sessenta e cinco) anos.<br><br>c) Para Praças: 65 (sessenta e cinco) anos.","comment":""},{"id":82,"cat":"Reserva, reforma e demissão","a":true,"q":"(2026 - EMERSON CASTRO) O servidor militar da ativa que aceitar cargo público civil permanente será transferido para a reserva não-remunerada.","ref":"Questão 82 da apostila • Art. 123","law":"Art. 123 - O servidor militar da ativa que aceitar cargo público civil<br>permanente será transferido para a reserva não-remunerada.<br><br>§ 1º - O militar transferido para a reserva nas condições previstas neste artigo<br>não fará jus à remuneração.<br><br>§ 2º - A passagem do militar para a reserva nos termos deste artigo será<br>efetuada por ato do Governador, a contar da data de posse do novo cargo em que<br>o militar for investido.","comment":""},{"id":83,"cat":"Reserva, reforma e demissão","a":true,"q":"(2026 - EMERSON CASTRO) A Major PM Maria Genoveva, da reserva remunerada, completou 72 anos nos últimos dias. Por ter atingido essa idade ela deverá ser reformada.","ref":"Questão 83 da apostila • Art. 124 / Art. 125","law":"Art. 124 - A passagem do militar à situação de inatividade mediante reforma<br>se efetua ex-offício.<br><br>Art. 125 - A REFORMA de que trata o artigo anterior será aplicada ao militar<br>que:<br><br>I- estando na reserva remunerada, atingir as seguintes idades-limites de<br>permanência na reserva remunerada.<br><br>a) Para Oficiais:<br><br>1. Coronel, Tenente-Coronel e MAJOR: 72 (setenta e dois) anos;<br><br>2. Demais postos: 70 (setenta) anos.<br><br>b) Para Praças: 70 (setenta) anos.","comment":""},{"id":84,"cat":"Reserva, reforma e demissão","a":true,"q":"(2026 - EMERSON CASTRO) O policial-militar reformado por alienação mental, enquanto não ocorrer designação judicial do curador, terá sua remuneração paga aos seus beneficiários, desde que sob sua a guarda e responsabilidade e lhe dispensem tratamento humano e condigno.","ref":"Questão 84 da apostila • Art. 132","law":"Art. 132 - O policial-militar reformado por alienação mental, enquanto não<br>ocorrer designação judicial do curador, terá sua remuneração paga aos seus<br>beneficiários, desde que sob sua a guarda e responsabilidade e lhe dispensem<br>tratamento humano e condigno.","comment":""},{"id":85,"cat":"Reserva, reforma e demissão","a":false,"q":"(2026 - EMERSON CASTRO) O militar em atividade na data de publicação da Lei Federal 13.954, de 16 de dezembro de 2019, poderá requerer a transferência para a reserva remunerada com remuneração integral a do posto ou graduação se contar, até a data de 31 de dezembro de 2021, com 30 (trinta) anos de contribuição.","ref":"Questão 85 da apostila • Art. 132-A","law":"Art. 132-A - O militar em atividade na data de publicação da Lei Federal<br>13.954, de 16 de dezembro de 2019, poderá requerer a transferência para a<br><br>reserva remunerada com remuneração integral a do posto ou graduação se contar,<br>até a data de 31 de dezembro de 2021, com 30 (trinta) anos de contribuição, se<br>do sexo masculino, ou 25 (vinte e cinco) anos de contribuição, se do sexo feminino.","comment":"A questão não fez a distinção entre os sexos, dessa forma, entende-se que<br>tanto os militares do sexo masculino como do feminino necessitam de 30 anos de<br>contribuição, o que está errado conforme vemos abaixo:"},{"id":86,"cat":"Reserva, reforma e demissão","a":false,"q":"(2026 - EMERSON CASTRO) Pedro Neto, 2º sargento PMMA do 11º BPM – TIMON, foi condenado a 2 anos e 10 meses de prisão por utilizar atestados falsos para não trabalhar. Nessa situação, o sargento poderá ser demitido ex-officio da corporação.","ref":"Questão 86 da apostila • Art. 133","law":"Art. 133 - A demissão na Polícia Militar aplicada exclusivamente aos oficiais,<br>se efetua:<br><br>I- a pedido;<br><br>II- ex-officio.","comment":"Sargento não é oficial, logo, não se pode aplicar demissão para um sargento,<br>conforme vemos abaixo:"},{"id":87,"cat":"Reserva, reforma e demissão","a":false,"q":"A demissão do militar estadual se efetua a pedido do interessado e será concedida mediante requerimento, com a indenização das despesas relativas à sua preparação e formação, quando contar com menos de 5 anos de oficialato ou 3 anos de graduado.","ref":"Questão 87 da apostila • Art. 133 / Art. 134","law":"Art. 133 - A demissão na Polícia Militar aplicada exclusivamente aos<br>OFICIAIS, se efetua:<br><br>I- a pedido;<br><br>II- ex-officio.<br><br>Art. 134 - A demissão a pedido será concedida mediante requerimento do<br>interessado:<br><br>I - Sem indenização aos cofres públicos, quando contar mais de 3 (três) anos<br>de oficialato; (Redação dada pela Lei nº 12.597, de 3 de julho de 2025).<br><br>II - Com indenização das despesas feitas pelo Estado com a sua preparação e<br>formação, quando contar com menos de 3 (três) anos de OFICIALATO. (Redação<br>dada pela Lei nº 12.597, de 3 de julho de 2025).","comment":""},{"id":88,"cat":"Reserva, reforma e demissão","a":true,"q":"Situação hipotética: O 2º Tenente Renato, contando com apenas 2 anos de efetivo oficialato na PM-MA, requereu a sua demissão voluntária a pedido para se dedicar à iniciativa privada. Assertiva: Conforme as novas regras do Estatuto, a demissão de Renato será concedida, porém haverá a obrigação de indenizar os cofres públicos pelas despesas efetuadas com a sua preparação e formação, uma vez que ele possui menos de 3 anos de oficialato.","ref":"Questão 88 da apostila • Art. 134","law":"Art. 134 - A demissão a pedido será concedida mediante requerimento do<br>interessado:<br><br>I - Sem indenização aos cofres públicos, quando contar mais de 3 (três) anos<br>de oficialato; (Redação dada pela Lei nº 12.597, de 3 de julho de 2025).<br><br>II - COM INDENIZAÇÃO das despesas feitas pelo Estado com a sua preparação<br>e formação, quando contar com menos de 3 (três) anos de oficialato. (Redação<br>dada pela Lei nº 12.597, de 3 de julho de 2025).","comment":""},{"id":89,"cat":"Reserva, reforma e demissão","a":true,"q":"(2026 - EMERSON CASTRO) Fica sujeito à declaração de indignidade para o Oficialato ou de incompatibilidade com o mesmo, o oficial que for condenado por Tribunal Civil ou Militar à pena restritiva de liberdade individual superior a 02 (dois) anos, em decorrência de sentença condenatória transitada em julgado.","ref":"Questão 89 da apostila • Art. 136","law":"Art. 136 - Fica sujeito à declaração de indignidade para o Oficialato ou de<br>incompatibilidade com o mesmo, o oficial que:<br><br>I- for condenado por Tribunal Civil ou Militar à pena restritiva de liberdade<br>individual superior a 02 (dois) anos, em decorrência de sentença condenatória<br>transitada em julgado;<br><br>II- for condenado por sentença transitada em julgado por crime para o qual o<br>Código Penal Militar comine essas penas acessórias e por crimes previstos na<br>legislação, concernente à Segurança Nacional;<br><br>III- incidir nos casos previstos em lei especifica que motivem o julgamento<br>por Conselho de Justificação e neste for considerado culpado;<br><br>IV- tiver perdido a nacionalidade brasileira.","comment":""},{"id":90,"cat":"Reserva, reforma e demissão","a":true,"q":"(2026 - EMERSON CASTRO) O oficial PM só perderá o posto e patente se for declarado indigno do Oficialato ou com ele incompatível, por decisão do Tribunal de Justiça do Estado do Maranhão.","ref":"Questão 90 da apostila • Art. 137","law":"Art. 137 - O oficial PM só perderá o posto e patente se for declarado indigno<br>do Oficialato ou com ele incompatível, por decisão do Tribunal de Justiça do<br>Estado.<br><br>Parágrafo único - O oficial que houver perdido o posto e a patente será<br>demitido ex-officio, sem direito a qualquer remuneração ou indenização, e terá a<br>sua situação militar definida pela Lei do Serviço Militar.","comment":""},{"id":91,"cat":"Exclusão, deserção e tempo de serviço","a":false,"q":"É da competência do comandante-geral da PMMA o ato de exclusão a bem da disciplina das praças com estabilidade assegurada. Essa não isenta a praça do pagamento das indenizações pelos prejuízos causados à Fazenda Estadual ou a terceiros, nem enseja direito a qualquer remuneração ou indenização.","ref":"Questão 91 da apostila • Art. 142 / Art. 143","law":"Art. 142 - É de competência do GOVERNADOR DO ESTADO o ato de exclusão<br>a bem da disciplina do Aspirante-a-Oficial, bem como das praças com estabilidade<br>assegurada.<br><br>Art. 143 - A exclusão da praça a bem da disciplina acarreta a perda do seu<br>grau hierárquico e não a isenta das indenizações dos prejuízos causados à Fazenda<br>Estadual, ou a terceiros, nem das pensões decorrentes de sentença judicial.<br><br>Parágrafo único - A praça excluída a bem da disciplina não terá direito a<br>qualquer remuneração ou indenização e sua situação militar será definida pela Lei<br>do Serviço Militar.","comment":""},{"id":92,"cat":"Exclusão, deserção e tempo de serviço","a":false,"q":"(2026 - EMERSON CASTRO) A deserção do militar estadual acarreta interrupção do serviço. A exclusão da praça sem estabilidade assegurada, processar-se-á após 01 (um) ano de agregação, se não houver captura ou apresentação voluntária antes do prazo.","ref":"Questão 92 da apostila • Art. 144","law":"Art. 144 - A deserção do militar acarreta uma interrupção do serviço militar, com a consequente demissão ex-offício para o oficial, ou exclusão do serviço ativo para a praça.<br>§ 1º - A demissão do oficial ou a exclusão da praça com estabilidade assegurada processar-se-á após 01 (um) ano de agregação, se não houver captura ou apresentação voluntária antes do prazo.<br>§ 2º - A praça sem estabilidade assegurada será automaticamente excluída após oficialmente declarada desertora.","comment":""},{"id":93,"cat":"Exclusão, deserção e tempo de serviço","a":false,"q":"A praça COM estabilidade assegurada será automaticamente excluída após oficialmente declarada desertora.","ref":"Questão 93 da apostila • Art. 144, § 2º","law":"Art. 144, § 2º - A praça sem estabilidade assegurada será automaticamente excluída após oficialmente declarada desertora.","comment":""},{"id":94,"cat":"Exclusão, deserção e tempo de serviço","a":true,"q":"(2026 - EMERSON CASTRO) A deserção do militar estadual acarreta interrupção do serviço. Se o desertor for capturado ou apresentar-se voluntariamente, será reincluído no serviço ativo, após ser submetido à inspeção de saúde e a seguir agregado para se ver processar.","ref":"Questão 94 da apostila • Art. 144","law":"Art. 144 - A deserção do militar acarreta uma interrupção do serviço militar,<br>com a consequente demissão ex-offício para o oficial, ou exclusão do serviço ativo<br>para a praça.<br><br>§ 3º - O militar desertor que for capturado ou que se apresentar<br>voluntariamente depois de haver sido demitido ou excluído, será reincluído no<br>serviço ativo, mediante parecer da JMS e a seguir agregado para se ver processar.","comment":""},{"id":95,"cat":"Exclusão, deserção e tempo de serviço","a":true,"q":"(2026 - EMERSON CASTRO) O falecimento de militar estadual da ativa acarreta interrupção do serviço militar com a consequente exclusão do serviço ativo, partir da data da ocorrência do óbito.","ref":"Questão 95 da apostila • Art. 145","law":"Art. 145 - O falecimento do militar da ativa acarreta interrupção do serviço<br>militar com a consequente exclusão do serviço ativo, a partir da data da ocorrência<br>do óbito.","comment":""},{"id":96,"cat":"Exclusão, deserção e tempo de serviço","a":true,"q":"O tempo que o militar viver a passar afastado do exercício de suas funções, em consequência de ferimentos recebidos em acidentes quando em serviço na preservação da ordem pública, ou de moléstia adquirida no exercício de qualquer função militar, será computado como se ele o tivesse passado no exercício daquelas funções.","ref":"Questão 96 da apostila • Art. 152","law":"Art. 152 - O tempo que o militar viver a passar afastado do exercício de suas<br>funções, em consequência de ferimentos recebidos em acidentes quando em<br>serviço na preservação da ordem pública, ou de moléstia adquirida no exercício de<br>qualquer função militar, será computado como se ele o tivesse passado no<br>exercício daquelas funções.","comment":""},{"id":97,"cat":"Exclusão, deserção e tempo de serviço","a":true,"q":"(2026 - EMERSON CASTRO) O Soldado PMMA João Baleiro ficou afastado do exercício de suas funções em consequência de ferimento recebido em acidente ocorrido quando em serviço na preservação da ordem pública, em uma missão oficial em conjunto com o Corpo de Bombeiros Militar. Nesta situação, o tempo que João Baleiro vier a passar afastado do exercício de suas funções, será computado como se ele o tivesse passado no exercício daquelas funções.","ref":"Questão 97 da apostila • Art. 152","law":"Art. 152 - O tempo que o militar viver a passar afastado do exercício de suas<br>funções, em consequência de ferimentos recebidos em acidentes quando em<br>serviço na preservação da ordem pública, ou de moléstia adquirida no exercício de<br>qualquer função militar, será computado como se ele o tivesse passado no<br>exercício daquelas funções.","comment":""},{"id":98,"cat":"Recompensas e disposições finais","a":true,"q":"As recompensas constituem reconhecimento dos bons serviços prestados pelos militares. São recompensas militares: prêmio de Honra ao Mérito, condecorações por serviços prestados, elogios, louvores e dispensas do serviço.","ref":"Questão 98 da apostila • Art. 158","law":"Art. 158 - As recompensas constituem reconhecimento dos bons serviços<br>prestados pelos militares.<br><br>§1º - São recompensas militares:<br><br>I- prêmio de Honra ao Mérito;<br><br>II- condecorações por serviços prestados;<br><br>III- elogios, louvores;<br><br>IV- dispensas do serviço.","comment":""},{"id":99,"cat":"Recompensas e disposições finais","a":true,"q":"As dispensas do serviço são autorizações para o afastamento total do serviço em caráter temporário e podem ser concedidas como recompensa com duração máxima de 08 (oito) dias.","ref":"Questão 99 da apostila • Art. 159","law":"Art. 159 - As dispensas do serviço são autorizações para o afastamento total<br>do serviço em caráter temporário e podem ser concedidas:<br><br>I- como recompensa;<br><br>II- para desconto em férias;<br><br>III- em decorrência de prescrição médica.<br><br>§ 1º - As dispensas como recompensas terão duração de 08 (oito) dias, no<br>máximo, e as decorrentes de prescrição médica e para desconto em férias, de até<br>15 (quinze) dias.<br><br>§ 2º - As dispensas do serviço serão concedidas com a remuneração integral<br>e sem prejuízo para a contagem de tempo de efetivo serviço.","comment":""},{"id":100,"cat":"Recompensas e disposições finais","a":false,"q":"(2026 - EMERSON CASTRO) Como forma de dirimir dúvidas na aplicação de direito do policial militar regulado no Estatuto dos Militares Estaduais do Maranhão aplica-se, em qualquer caso, subsidiariamente, a legislação em vigor para o Exército Brasileiro.","ref":"Questão 100 da apostila • Art. 166","law":"Art. 166 - São adotados na Polícia Militar do Maranhão, em matéria não<br>regulada na legislação estadual, as leis e regulamentos em vigor no Exército<br>Brasileiro, no que lhe for pertinente.<br><br>“Lembramos que esse material é de uso exclusivo dos combatentes do<br>Time Castro. Pedimos que não repassem esse material a pessoas que não<br>pertencem ao nosso time campeão”.<br>Emerson Castro","comment":""}];
+
+
+const TOTAL=quizData.length;
+
+// Chave automática: muda quando a identidade ou o conteúdo do simulado muda.
+function hashText(text){
+  let hash=2166136261;
+  for(let i=0;i<text.length;i++){
+    hash^=text.charCodeAt(i);
+    hash=Math.imul(hash,16777619);
+  }
+  return (hash>>>0).toString(36);
 }
-function normalizeStoredQuestion(q){
- return {
-  uid:String(q.uid||'').trim(),discipline:String(q.discipline||'Geral').trim()||'Geral',topic:String(q.topic||'Geral').trim()||'Geral',difficulty:String(q.difficulty||'Não classificada').trim()||'Não classificada',origin:String(q.origin||inferOrigin(q)).trim()||'Origem não informada',active:q.active!==false,version:Number(q.version||1),a:q.a===true,q:String(q.q||''),ref:String(q.ref||''),law:String(q.law||''),comment:String(q.comment||'')
- }
+
+function buildStorageKey(){
+  const identity=JSON.stringify({
+    appTitle:CONFIG.appTitle,
+    topic:CONFIG.topic,
+    subtitle:CONFIG.subtitle,
+    source:CONFIG.source,
+    standard:CONFIG.standard,
+    questions:quizData.map(item=>({
+      id:item.id,
+      cat:item.cat||'',
+      q:item.q,
+      a:item.a,
+      ref:item.ref||'',
+      law:item.law||'',
+      comment:item.comment||''
+    }))
+  });
+  return `pmma-simulado-v6-${hashText(identity)}`;
 }
-const initialBank=BASE_BANK.map(q=>normalizeStoredQuestion(q));
-let state={qstats:{},history:[],session:null,bank:initialBank};
+
+const KEY=buildStorageKey();
+let state={answers:{},finalized:false,order:[],mode:'study',attemptNo:1,finalizedAt:null,retryOnly:false};
+
 try{
- const saved=JSON.parse(localStorage.getItem(KEY)||'null');
- if(saved){state={...state,...saved};if(!Array.isArray(saved.bank))state.bank=initialBank;}
+  const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(saved&&saved.answers) state={...state,...saved};
 }catch(e){}
-state.bank=(state.bank||initialBank).map(normalizeStoredQuestion);
-refreshBankCache();
 
-function refreshBankCache(){byUid=new Map(state.bank.map(q=>[q.uid,q]));}
-function bankAll(){return state.bank}
-function activeBank(){return state.bank.filter(q=>q.active!==false)}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){alert('O navegador não conseguiu salvar todos os dados. Exporte um backup antes de continuar.')}}
-function notify(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(notify.t);notify.t=setTimeout(()=>el.classList.remove('show'),1900)}
-function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function stat(uid){return state.qstats[uid]||{attempts:0,correct:0,wrong:0,blank:0}}
-function rate(s){return s.attempts?Math.round(s.correct/s.attempts*100):null}
-function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-function normalizePlain(v){return String(v??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim()}
-function simpleHash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
-function bytesToHex(buf){return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
-function makeSalt(){try{const b=new Uint8Array(16);crypto.getRandomValues(b);return bytesToHex(b)}catch(e){return simpleHash(String(Date.now())+Math.random())}}
-async function hashAdminPin(pin,salt,alg='sha256'){const raw=`${salt}|${pin}|PMMA-2026`;if(alg==='sha256'&&globalThis.crypto?.subtle){const data=new TextEncoder().encode(raw);return bytesToHex(await crypto.subtle.digest('SHA-256',data))}return simpleHash(raw+'|fallback')}
-function getAdminConfig(){try{return JSON.parse(localStorage.getItem(ADMIN_KEY)||'null')}catch(e){return null}}
-function validPin(pin){return /^\d{4,12}$/.test(String(pin||''))}
-async function saveNewAdminPin(pin){const salt=makeSalt(),alg=globalThis.crypto?.subtle?'sha256':'fallback',hash=await hashAdminPin(pin,salt,alg);localStorage.setItem(ADMIN_KEY,JSON.stringify({salt,hash,alg,createdAt:new Date().toISOString()}))}
-async function setupAdminPin(){const p1=prompt('Primeiro acesso à área BANCO.\n\nCrie um PIN administrativo de 4 a 12 números:');if(p1===null)return false;if(!validPin(p1)){alert('O PIN deve conter somente números e ter de 4 a 12 dígitos.');return false}const p2=prompt('Confirme o novo PIN:');if(p2===null)return false;if(p1!==p2){alert('Os PINs não coincidem.');return false}try{await saveNewAdminPin(p1);adminUnlocked=true;notify('PIN criado. Banco desbloqueado.');return true}catch(e){alert('Não foi possível salvar o PIN neste navegador.');return false}}
-async function verifyAdminPin(pin){const cfg=getAdminConfig();if(!cfg)return false;const h=await hashAdminPin(pin,cfg.salt,cfg.alg||'sha256');return h===cfg.hash}
-async function ensureAdminAccess(){if(adminUnlocked)return true;const cfg=getAdminConfig();if(!cfg)return setupAdminPin();for(let i=0;i<3;i++){const pin=prompt(`🔒 BANCO PROTEGIDO\n\nDigite o PIN administrativo${i?' novamente':''}:`);if(pin===null)return false;if(await verifyAdminPin(pin)){adminUnlocked=true;notify('Banco desbloqueado.');return true}alert(`PIN incorreto.${i<2?' Tente novamente.':''}`)}return false}
-function requireAdminUnlocked(){if(adminUnlocked)return true;notify('Abra a área BANCO e informe o PIN.');return false}
-async function confirmAdminPin(message='Confirme seu PIN administrativo:'){const pin=prompt(message);if(pin===null)return false;if(await verifyAdminPin(pin))return true;alert('PIN incorreto. Operação cancelada.');return false}
-async function changeAdminPin(){if(!requireAdminUnlocked())return;const cfg=getAdminConfig();if(cfg){const old=prompt('Digite o PIN atual:');if(old===null)return;if(!(await verifyAdminPin(old))){alert('PIN atual incorreto.');return}}const p1=prompt('Digite o novo PIN (4 a 12 números):');if(p1===null)return;if(!validPin(p1)){alert('O PIN deve conter somente números e ter de 4 a 12 dígitos.');return}const p2=prompt('Confirme o novo PIN:');if(p2===null)return;if(p1!==p2){alert('Os PINs não coincidem.');return}await saveNewAdminPin(p1);notify('PIN administrativo alterado.')}
-function lockAdmin(){adminUnlocked=false;notify('Banco bloqueado.');setView('questions')}
-function fingerprint(q){return normalizePlain(q.discipline)+'|'+normalizePlain(q.q)}
-function disciplines(src=activeBank()){return [...new Set(src.map(q=>q.discipline).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'))}
-function topicsFor(d,src=activeBank()){return [...new Set(src.filter(q=>!d||d==='all'||q.discipline===d).map(q=>q.topic).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'))}
-function origins(src=activeBank()){return [...new Set(src.map(q=>q.origin||'Origem não informada'))].sort((a,b)=>a.localeCompare(b,'pt-BR'))}
-function diffs(){return ['Fácil','Média','Difícil','Muito difícil','Não classificada']}
-function fillSelect(el,values,allLabel){const cur=el.value;el.innerHTML=`<option value="all">${allLabel}</option>`+values.map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');if([...el.options].some(o=>o.value===cur))el.value=cur;else el.value='all'}
-function initFilters(){fillSelect($('#fDiscipline'),disciplines(),'Todas as disciplinas');fillSelect($('#fTopic'),topicsFor($('#fDiscipline').value),'Todos os assuntos');fillSelect($('#fDifficulty'),diffs(),'Todas as dificuldades');fillSelect($('#fOrigin'),origins(),'Todas as origens')}
-function refreshFilterOptions(){initFilters();initPerformanceFilters();initBankFilters();renderAvailable()}
-function currentFilter(){return{discipline:$('#fDiscipline').value,topic:$('#fTopic').value,difficulty:$('#fDifficulty').value,origin:$('#fOrigin').value,status:$('#fStatus').value,count:$('#fCount').value,mode:$('#fMode').value}}
-function filteredBank(f=currentFilter()){
- return activeBank().filter(q=>{
-  if(f.discipline!=='all'&&q.discipline!==f.discipline)return false;
-  if(f.topic!=='all'&&q.topic!==f.topic)return false;
-  if(f.difficulty!=='all'&&q.difficulty!==f.difficulty)return false;
-  if(f.origin!=='all'&&q.origin!==f.origin)return false;
-  const s=stat(q.uid),r=rate(s);
-  if(f.status==='new'&&s.attempts>0)return false;
-  if(f.status==='wrong'&&s.wrong===0)return false;
-  if(f.status==='weak'&&!(s.attempts>0&&r<70))return false;
-  if(f.status==='seen'&&s.attempts===0)return false;
-  return true;
- })
-}
-function renderAvailable(){$('#availableCount').textContent=filteredBank().length}
-
-function performanceFilter(){return{discipline:$('#pDiscipline').value,topic:$('#pTopic').value,difficulty:$('#pDifficulty').value,origin:$('#pOrigin').value}}
-function performanceBank(){const f=performanceFilter();return activeBank().filter(q=>(f.discipline==='all'||q.discipline===f.discipline)&&(f.topic==='all'||q.topic===f.topic)&&(f.difficulty==='all'||q.difficulty===f.difficulty)&&(f.origin==='all'||q.origin===f.origin))}
-function aggFor(qs){const ss=qs.map(q=>stat(q.uid)),attempts=ss.reduce((n,x)=>n+x.attempts,0),correct=ss.reduce((n,x)=>n+x.correct,0),wrong=ss.reduce((n,x)=>n+x.wrong,0),blank=ss.reduce((n,x)=>n+x.blank,0),seen=ss.filter(x=>x.attempts>0).length,everWrong=ss.filter(x=>x.wrong>0).length;return{questions:qs.length,seen,unseen:qs.length-seen,coverage:qs.length?Math.round(seen/qs.length*100):0,attempts,correct,wrong,blank,accuracy:attempts?Math.round(correct/attempts*100):null,liquid:correct-wrong,everWrong}}
-function renderPerformance(){
- if(!$('#performanceView'))return;const qs=performanceBank(),a=aggFor(qs);
- $('#performanceMetrics').innerHTML=[['Questões ativas no recorte',a.questions,''],['Questões treinadas',`${a.seen}/${a.questions}`,`${a.coverage}% de cobertura`],['Respostas registradas',a.attempts,'somando todas as tentativas'],['Acerto histórico',a.accuracy===null?'—':a.accuracy+'%',`${a.correct} acertos`],['Erros',a.wrong,`${a.everWrong} questão(ões) já erradas`],['Em branco',a.blank,'Modo Prova'],['Pontuação líquida',a.liquid,'acertos − erros'],['Nunca respondidas',a.unseen,'questões inéditas']].map(x=>`<div class="perf-card"><span>${x[0]}</span><strong>${x[1]}</strong><small>${x[2]}</small></div>`).join('');
- const group=$('#pGroup').value;const key=group==='topic'?'topic':group==='difficulty'?'difficulty':group==='origin'?'origin':'discipline';const map=new Map();for(const q of qs){const n=q[key]||'Sem classificação';if(!map.has(n))map.set(n,[]);map.get(n).push(q)}
- const rows=[...map.entries()].map(([name,items])=>({name,...aggFor(items)})).sort((x,y)=>{if(x.attempts===0&&y.attempts>0)return 1;if(y.attempts===0&&x.attempts>0)return-1;return (x.accuracy??101)-(y.accuracy??101)||x.name.localeCompare(y.name,'pt-BR')});
- $('#performanceBreakdown').innerHTML=`<div class="perf-row head"><div>Grupo</div><div>Treinadas</div><div>Respostas</div><div>Acertos</div><div>Erros</div><div>Brancos</div><div>%</div></div>`+rows.map(r=>`<div class="perf-row"><div class="name">${escapeHtml(r.name)}</div><div>${r.seen}/${r.questions}</div><div>${r.attempts}</div><div>${r.correct}</div><div>${r.wrong}</div><div>${r.blank}</div><div class="${r.accuracy!==null&&r.accuracy<70?'weak':r.accuracy!==null?'good':''}">${r.accuracy===null?'—':r.accuracy+'%'}</div></div>`).join('');
- const weak=rows.filter(r=>r.attempts>0&&r.accuracy<70);$('#weakAreas').innerHTML=weak.length?weak.map(r=>`<div class="weak-card"><b>${escapeHtml(r.name)}</b><span>${r.accuracy}% • ${r.wrong} erro(s) • ${r.seen} questão(ões) treinadas</span></div>`).join(''):`<div class="history-empty">Nenhum ponto fraco neste recorte.</div>`
-}
-function initPerformanceFilters(){fillSelect($('#pDiscipline'),disciplines(),'Todas as disciplinas');fillSelect($('#pTopic'),topicsFor($('#pDiscipline').value),'Todos os assuntos');fillSelect($('#pDifficulty'),diffs(),'Todas as dificuldades');fillSelect($('#pOrigin'),origins(),'Todas as origens')}
-
-async function setView(view){if(view==='bank'&&!(await ensureAdminAccess()))return;document.querySelectorAll('.view-tab').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('#questionsView').classList.toggle('hidden',view!=='questions');$('#performanceView').classList.toggle('hidden',view!=='performance');$('#historyView').classList.toggle('hidden',view!=='history');$('#bankView').classList.toggle('hidden',view!=='bank');if(view==='performance')renderPerformance();if(view==='history')renderHistory();if(view==='bank'){renderBank();const badge=$('#bankSecurityBadge');if(badge)badge.textContent='🔓 DESBLOQUEADO'}}
-function formatDate(v){try{return new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'}).format(new Date(v))}catch(e){return v}}
-function renderHistory(){
- const h=[...state.history].reverse();$('#historyCount').textContent=state.history.length;$('#historyCountTab').textContent=state.history.length;
- $('#historyBody').innerHTML=h.length?h.map((x,i)=>`<details class="hist-item"><summary>Tentativa ${state.history.length-i} • ${x.percent}% • líquida ${x.liquid} • ${formatDate(x.date)}</summary><div class="hist-content"><div><b>Modo:</b> ${x.mode==='exam'?'Prova':'Estudo'} • <b>Questões:</b> ${x.total} • <b>Acertos:</b> ${x.correct} • <b>Erros:</b> ${x.wrong}${x.blank?` • <b>Brancos:</b> ${x.blank}`:''}</div><div style="margin-top:6px"><b>Itens para revisão:</b> ${x.review?.length?x.review.join(', '):'nenhum'}</div>${x.breakdown?.length?`<div class="discipline-grid">${x.breakdown.map(b=>`<div class="discipline-card"><strong>${escapeHtml(b.name)}</strong><span>${b.correct}/${b.total} (${b.percent}%)</span><small>${b.wrong} erro(s)${b.blank?` • ${b.blank} branco(s)`:''}</small></div>`).join('')}</div>`:''}</div></details>`).join(''):`<div class="history-empty">Nenhuma tentativa finalizada ainda.</div>`
+function makeSequentialOrder(){
+  return Array.from({length:TOTAL},(_,i)=>i);
 }
 
-function startSession(customStatus){
- const f=currentFilter();if(customStatus)f.status=customStatus;let pool=filteredBank(f);if(!pool.length){notify('Nenhuma questão disponível com esses filtros.');return}
- const n=f.count==='all'?pool.length:Math.min(Number(f.count),pool.length);const selected=shuffle(pool).slice(0,n);
- state.session={ids:selected.map(q=>q.uid),answers:{},mode:f.mode,filters:f,startedAt:new Date().toISOString(),finalized:false,recorded:false};save();renderAll();$('#sessionPanel').scrollIntoView({behavior:'smooth',block:'start'})
+function sameOrder(a,b){
+  return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>v===b[i]);
 }
-function sessionQuestions(){return state.session?state.session.ids.map(id=>byUid.get(id)).filter(Boolean):[]}
-function answeredCount(){return state.session?Object.keys(state.session.answers).filter(id=>byUid.has(id)).length:0}
-function answerVal(uid){return state.session.answers[uid]}
-function isAnswered(uid){return Object.prototype.hasOwnProperty.call(state.session.answers,uid)}
-function feedback(q,ans){const blank=ans===null,ok=!blank&&ans===q.a;return `<div class="feedback show ${ok?'ok':'no'}"><div class="feedback-head">${blank?'— EM BRANCO':ok?'✓ ACERTOU':'✕ ERROU'} • Gabarito: ${q.a?'CERTO':'ERRADO'}</div><div class="feedback-body"><div class="label">Referência</div><div>${q.ref||'—'}</div><div class="label">Fundamento</div><blockquote class="quote">${q.law||'Sem fundamento cadastrado.'}</blockquote><div class="label">Comentário</div><p class="comment">${q.comment||'Sem comentário adicional cadastrado.'}</p></div></div>`}
-function sessionStats(){let correct=0,wrong=0,blank=0;for(const q of sessionQuestions()){const a=answerVal(q.uid);if(a===null)blank++;else if(a===q.a)correct++;else wrong++}return{correct,wrong,blank,liquid:correct-wrong}}
-function breakdown(){const m=new Map();for(const q of sessionQuestions()){if(!m.has(q.discipline))m.set(q.discipline,{name:q.discipline,total:0,correct:0,wrong:0,blank:0});const r=m.get(q.discipline),a=answerVal(q.uid);r.total++;if(a===null)r.blank++;else if(a===q.a)r.correct++;else r.wrong++}return [...m.values()].map(r=>({...r,percent:Math.round(r.correct/r.total*100)}))}
-function renderSession(){
- const panel=$('#sessionPanel');if(!state.session){panel.classList.add('hidden');return}const qs=sessionQuestions();if(!qs.length){state.session=null;save();panel.classList.add('hidden');return}panel.classList.remove('hidden');const s=state.session;
- $('#sessionTitle').textContent=`Sessão com ${qs.length} questões`;$('#sessionMeta').textContent=`${s.mode==='exam'?'Modo Prova':'Modo Estudo'} • ${s.filters.discipline==='all'?'Todas as disciplinas':s.filters.discipline} • ${s.filters.topic==='all'?'Todos os assuntos':s.filters.topic} • ${s.filters.origin==='all'||!s.filters.origin?'Todas as origens':s.filters.origin}`;
- $('#quizList').innerHTML=qs.map((q,i)=>{const done=isAnswered(q.uid),a=answerVal(q.uid),locked=s.finalized||(done&&s.mode==='study'),show=done&&(s.mode==='study'||s.finalized);return `<article class="quiz-item" data-uid="${escapeHtml(q.uid)}"><div class="quiz-top"><span class="num">${String(i+1).padStart(2,'0')}</span><div class="quiz-q"><div class="qmeta"><span class="pill">${escapeHtml(q.discipline)}</span><span class="pill">${escapeHtml(q.topic)}</span><span class="pill">${escapeHtml(q.difficulty)}</span><span class="pill origin-pill">${escapeHtml(q.origin)}</span></div><p>${q.q}</p></div></div><div class="answers"><button class="answer-btn ${done&&a===true?'selected':''}" data-v="true" ${locked?'disabled':''}>CERTO</button><button class="answer-btn ${done&&a===false?'selected':''}" data-v="false" ${locked?'disabled':''}>ERRADO</button>${s.mode==='exam'?`<button class="answer-btn ${done&&a===null?'selected':''}" data-v="blank" ${locked?'disabled':''}>EM BRANCO</button>`:''}</div>${show?feedback(q,a):''}</article>`}).join('');
- document.querySelectorAll('.answer-btn').forEach(btn=>btn.onclick=()=>{const uid=btn.closest('.quiz-item').dataset.uid;if(state.session.finalized)return;if(state.session.mode==='study'&&isAnswered(uid))return;state.session.answers[uid]=btn.dataset.v==='blank'?null:btn.dataset.v==='true';save();renderSession();if(state.session.mode==='study')notify(state.session.answers[uid]===byUid.get(uid).a?'Resposta correta.':'Resposta incorreta.')});
- const answered=answeredCount(),total=qs.length;$('#answeredLabel').textContent=`${answered}/${total}`;$('#progressBar').style.width=(total?answered/total*100:0)+'%';const ready=answered===total&&!s.finalized;$('#finalBtn').classList.toggle('hidden',!ready);$('#waitingText').classList.toggle('hidden',ready||s.finalized);if(!ready&&!s.finalized)$('#waitingText').textContent=`Faltam ${total-answered} questão(ões) para finalizar.`;renderResult();
+
+function makeShuffledOrder(previous=[]){
+  const base=makeSequentialOrder();
+  if(base.length<2) return base;
+  let shuffled;
+  let attempts=0;
+  do{
+    shuffled=[...base];
+    for(let i=shuffled.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+    }
+    attempts++;
+  }while((sameOrder(shuffled,base)||sameOrder(shuffled,previous))&&attempts<16);
+  return shuffled;
 }
-function finalize(){if(!state.session||answeredCount()!==sessionQuestions().length)return;state.session.finalized=true;const st=sessionStats();if(!state.session.recorded){for(const q of sessionQuestions()){const a=answerVal(q.uid),x=stat(q.uid);x.attempts++;if(a===null)x.blank++;else if(a===q.a)x.correct++;else x.wrong++;x.last=new Date().toISOString();state.qstats[q.uid]=x}const rev=sessionQuestions().filter(q=>{const a=answerVal(q.uid);return a===null||a!==q.a}).map(q=>q.uid);const b=breakdown();state.history.push({date:new Date().toISOString(),mode:state.session.mode,filters:state.session.filters,total:sessionQuestions().length,correct:st.correct,wrong:st.wrong,blank:st.blank,liquid:st.liquid,percent:Math.round(st.correct/sessionQuestions().length*100),review:rev.map(uid=>sessionQuestions().findIndex(q=>q.uid===uid)+1),reviewUids:rev,breakdown:b});if(state.history.length>200)state.history=state.history.slice(-200);state.session.recorded=true}save();renderAll();$('#resultBox').scrollIntoView({behavior:'smooth',block:'center'})}
-function renderResult(){const box=$('#resultBox'),after=$('#afterActions');if(!state.session||!state.session.finalized){box.innerHTML='';after.innerHTML='';return}const st=sessionStats(),total=sessionQuestions().length,p=Math.round(st.correct/total*100),b=breakdown(),review=sessionQuestions().map((q,i)=>{const a=answerVal(q.uid);return a===null||a!==q.a?i+1:null}).filter(Boolean);box.innerHTML=`<div class="result"><h3>${p>=70?'MISSÃO CUMPRIDA':'MISSÃO NÃO CONCLUÍDA'} — ${p}%</h3><p>${st.correct} acertos, ${st.wrong} erros${st.blank?`, ${st.blank} em branco`:''}. Pontuação líquida CEBRASPE: <b>${st.liquid}</b>.</p><p><b>Itens para revisão:</b> ${review.length?review.join(', '):'nenhum'}.</p><div class="result-grid">${b.map(r=>`<div class="result-card"><b>${escapeHtml(r.name)}</b><div>${r.correct}/${r.total} (${r.percent}%)</div></div>`).join('')}</div></div>`;after.innerHTML=`<button class="secondary-btn" id="retryBtn">Refazer erros/brancos</button><button class="secondary-btn" id="newAfterBtn">Montar nova sessão</button>`;$('#retryBtn').onclick=retryReview;$('#newAfterBtn').onclick=()=>{state.session=null;save();renderAll();$('#builder').scrollIntoView({behavior:'smooth'})}}
-function retryReview(){const qs=sessionQuestions().filter(q=>{const a=answerVal(q.uid);return a===null||a!==q.a});if(!qs.length){notify('Não há itens para revisar.');return}const old=state.session;state.session={ids:qs.map(q=>q.uid),answers:{},mode:old.mode,filters:{...old.filters,status:'review'},startedAt:new Date().toISOString(),finalized:false,recorded:false};save();renderAll();$('#sessionPanel').scrollIntoView({behavior:'smooth'})}
-function restartCurrent(){if(!state.session)return;if(!confirm('Reiniciar esta sessão? O histórico já salvo não será apagado.'))return;state.session={...state.session,ids:shuffle(state.session.ids.filter(id=>byUid.has(id))),answers:{},startedAt:new Date().toISOString(),finalized:false,recorded:false};save();renderAll()}
-function newSession(){if(state.session&&!state.session.finalized&&answeredCount()>0&&!confirm('Abandonar o progresso da sessão atual?'))return;state.session=null;save();renderAll();$('#builder').scrollIntoView({behavior:'smooth'})}
 
-// ---------- Gerenciamento do banco ----------
-function initBankFilters(){fillSelect($('#bDiscipline'),disciplines(bankAll()),'Todas as disciplinas');fillSelect($('#bOrigin'),origins(bankAll()),'Todas as origens')}
-function bankFiltered(){const term=normalizePlain($('#bSearch').value),d=$('#bDiscipline').value,o=$('#bOrigin').value,st=$('#bStatus').value;return bankAll().filter(q=>{if(d!=='all'&&q.discipline!==d)return false;if(o!=='all'&&q.origin!==o)return false;if(st==='active'&&q.active===false)return false;if(st==='inactive'&&q.active!==false)return false;if(term){const hay=normalizePlain([q.uid,q.discipline,q.topic,q.origin,q.q,q.ref].join(' '));if(!hay.includes(term))return false}return true})}
-function renderBankMetrics(){const all=bankAll(),active=all.filter(q=>q.active!==false),inactive=all.length-active.length,custom=all.filter(q=>!String(q.uid).match(/^(hb-|lei6513-)/)).length;$('#bankMetrics').innerHTML=[['Total no banco',all.length,'inclui desativadas'],['Ativas',active.length,'disponíveis para sessões'],['Desativadas',inactive,'preservadas no histórico'],['Importadas/adicionadas',custom,'fora do banco inicial']].map(x=>`<div class="perf-card"><span>${x[0]}</span><strong>${x[1]}</strong><small>${x[2]}</small></div>`).join('');$('#bankCountTab').textContent=active.length}
-function renderBank(){renderBankMetrics();const rows=bankFiltered(),pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));bankPage=Math.max(1,Math.min(bankPage,pages));const start=(bankPage-1)*PAGE_SIZE,shown=rows.slice(start,start+PAGE_SIZE);$('#bankList').innerHTML=shown.length?shown.map(q=>`<article class="bank-item ${q.active===false?'inactive':''}" data-uid="${escapeHtml(q.uid)}"><div class="bank-item-top"><div><div class="bank-item-meta"><span class="pill">${escapeHtml(q.uid)}</span><span class="pill">${escapeHtml(q.discipline)}</span><span class="pill">${escapeHtml(q.topic)}</span><span class="pill">${escapeHtml(q.difficulty)}</span><span class="pill origin-pill">${escapeHtml(q.origin)}</span><span class="status-dot ${q.active===false?'off':'on'}">${q.active===false?'● DESATIVADA':'● ATIVA'}</span></div><div class="bank-item-q">${q.q}</div></div><div class="bank-item-actions"><button class="mini-btn edit-q">Editar</button><button class="mini-btn toggle-q ${q.active===false?'':'warn'}">${q.active===false?'Ativar':'Desativar'}</button><button class="mini-btn danger delete-q">Excluir</button></div></div></article>`).join(''):`<div class="bank-empty">Nenhuma questão encontrada com esses filtros.</div>`;$('#bankPagerInfo').textContent=rows.length?`Mostrando ${start+1}–${Math.min(start+PAGE_SIZE,rows.length)} de ${rows.length} • página ${bankPage}/${pages}`:'0 questões';$('#bankPrev').disabled=bankPage<=1;$('#bankNext').disabled=bankPage>=pages;document.querySelectorAll('.edit-q').forEach(b=>b.onclick=()=>openEdit(b.closest('.bank-item').dataset.uid));document.querySelectorAll('.toggle-q').forEach(b=>b.onclick=()=>toggleQuestion(b.closest('.bank-item').dataset.uid));document.querySelectorAll('.delete-q').forEach(b=>b.onclick=()=>deleteQuestion(b.closest('.bank-item').dataset.uid))}
-function toggleQuestion(uid){if(!requireAdminUnlocked())return;const q=byUid.get(uid);if(!q)return;q.active=q.active===false;save();refreshBankCache();refreshFilterOptions();renderBank();renderPerformance();notify(q.active?'Questão ativada.':'Questão desativada.')}
-async function deleteQuestion(uid){if(!requireAdminUnlocked())return;const q=byUid.get(uid);if(!q)return;const s=stat(uid);const extra=s.attempts?` Ela possui ${s.attempts} resposta(s) registrada(s). O histórico geral das tentativas será mantido, mas a estatística individual será removida.`:'';if(!confirm(`Excluir definitivamente a questão ${uid}?${extra}\n\nPara itens apenas desatualizados, prefira DESATIVAR.`))return;if(!(await confirmAdminPin('Digite o PIN administrativo para CONFIRMAR A EXCLUSÃO DEFINITIVA:')))return;state.bank=state.bank.filter(x=>x.uid!==uid);delete state.qstats[uid];if(state.session){state.session.ids=state.session.ids.filter(id=>id!==uid);delete state.session.answers[uid]}refreshBankCache();save();refreshFilterOptions();renderAll();renderBank();notify('Questão excluída.')}
-function openEdit(uid){if(!requireAdminUnlocked())return;const q=byUid.get(uid);if(!q)return;$('#eUid').value=uid;$('#eUidDisplay').value=uid;$('#eAnswer').value=String(q.a);$('#eDiscipline').value=q.discipline;$('#eTopic').value=q.topic;$('#eDifficulty').value=q.difficulty;$('#eOrigin').value=q.origin;$('#eQuestion').value=q.q;$('#eRef').value=q.ref;$('#eLaw').value=q.law;$('#eComment').value=q.comment;$('#editModal').classList.remove('hidden');$('#editModal').setAttribute('aria-hidden','false')}
-function closeEdit(){$('#editModal').classList.add('hidden');$('#editModal').setAttribute('aria-hidden','true')}
-function saveEdit(){if(!requireAdminUnlocked())return;const uid=$('#eUid').value,q=byUid.get(uid);if(!q)return;const newAnswer=$('#eAnswer').value==='true',answerChanged=newAnswer!==q.a;if(!$('#eQuestion').value.trim()||!$('#eDiscipline').value.trim()){alert('Disciplina e enunciado são obrigatórios.');return}q.a=newAnswer;q.discipline=$('#eDiscipline').value.trim();q.topic=$('#eTopic').value.trim()||'Geral';q.difficulty=$('#eDifficulty').value;q.origin=$('#eOrigin').value.trim()||'Origem não informada';q.q=$('#eQuestion').value.trim();q.ref=$('#eRef').value.trim();q.law=$('#eLaw').value.trim();q.comment=$('#eComment').value.trim();q.version=(q.version||1)+1;if(answerChanged&&state.qstats[uid]?.attempts)delete state.qstats[uid];refreshBankCache();save();closeEdit();refreshFilterOptions();renderAll();renderBank();notify(answerChanged?'Questão salva; estatística individual zerada.':'Questão atualizada.')}
-
-function parseAnswer(v){if(v===true||v===false)return v;const s=normalizePlain(v);if(['certo','c','true','verdadeiro','v'].includes(s))return true;if(['errado','e','false','falso','f'].includes(s))return false;return null}
-function pick(obj,...keys){for(const k of keys)if(obj&&obj[k]!==undefined&&obj[k]!==null)return obj[k];return undefined}
-function normalizeImportedQuestion(raw,pkg={}){
- const discipline=String(pick(raw,'discipline','disciplina')??pick(pkg,'discipline','disciplina')??'Geral').trim()||'Geral';const qtext=String(pick(raw,'q','questao','questão','enunciado')??'').trim();const ans=parseAnswer(pick(raw,'a','gabarito','answer','resposta'));if(!qtext||ans===null)return null;
- const topic=String(pick(raw,'topic','assunto','tema')??pick(pkg,'topic','assunto')??'Geral').trim()||'Geral';const difficulty=String(pick(raw,'difficulty','dificuldade')??'Não classificada').trim()||'Não classificada';const origin=String(pick(raw,'origin','origem','source')??pick(pkg,'origin','origem')??'Autoral — PMMA 2026').trim()||'Origem não informada';let uid=String(pick(raw,'uid','id')??'').trim();if(!uid)uid='imp-'+simpleHash(normalizePlain(discipline)+'|'+normalizePlain(qtext));
- return normalizeStoredQuestion({uid,discipline,topic,difficulty,origin,active:pick(raw,'active','ativo')!==false,version:Number(pick(raw,'version','versao','versão')||1),a:ans,q:qtext,ref:String(pick(raw,'ref','referencia','referência')??''),law:String(pick(raw,'law','fundamento','base')??''),comment:String(pick(raw,'comment','comentario','comentário')??'')})
+if(!Array.isArray(state.order)||state.order.length!==TOTAL){
+  state.order=makeShuffledOrder();
 }
-async function importQuestions(file){if(!requireAdminUnlocked())return;try{const data=JSON.parse(await file.text());const raw=Array.isArray(data)?data:(data.questions||data.questoes||data.itens);if(!Array.isArray(raw))throw new Error('Formato');const normalized=raw.map(x=>normalizeImportedQuestion(x,data)).filter(Boolean);const invalid=raw.length-normalized.length;const existingByFp=new Map(bankAll().map(q=>[fingerprint(q),q]));const news=[],dups=[],conflicts=[];for(const q of normalized){const sameId=byUid.get(q.uid),sameFp=existingByFp.get(fingerprint(q));if(sameId){const materiallySame=fingerprint(sameId)===fingerprint(q)&&sameId.a===q.a;if(materiallySame)dups.push(q);else conflicts.push({incoming:q,existing:sameId})}else if(sameFp){dups.push(q)}else{news.push(q);existingByFp.set(fingerprint(q),q)}}let updateConflicts=false;if(conflicts.length)updateConflicts=confirm(`Foram encontrados ${conflicts.length} conflito(s) de ID.
+if(state.mode!=='study'&&state.mode!=='exam') state.mode='study';
+if(!Number.isInteger(state.attemptNo)||state.attemptNo<1) state.attemptNo=1;
 
-OK = atualizar essas questões mantendo o mesmo ID.
-Cancelar = manter as versões atuais.
+function activeQuiz(){
+  return state.order.map(i=>quizData[i]);
+}
 
-As questões novas ainda poderão ser importadas.`);const msg=`Pacote: ${raw.length} item(ns)
-Novas: ${news.length}
-Duplicadas ignoradas: ${dups.length}
-Conflitos: ${conflicts.length}${invalid?`
-Inválidas: ${invalid}`:''}
+const $=s=>document.querySelector(s);
+const quizList=$('#quizList');
+const toast=$('#toast');
 
-Importar agora?`;if(!confirm(msg))return;state.bank.push(...news);if(updateConflicts){for(const c of conflicts){const old=c.existing,inc=c.incoming,answerChanged=old.a!==inc.a;Object.assign(old,inc,{uid:old.uid,version:(old.version||1)+1});if(answerChanged)delete state.qstats[old.uid]}}refreshBankCache();save();refreshFilterOptions();bankPage=1;renderAll();renderBank();notify(`${news.length} nova(s) questão(ões) importada(s).`)}catch(e){alert('Não foi possível importar o pacote de questões. Verifique se o arquivo é JSON e contém uma lista "questions"/"questoes".')}}
-function exportQuestionBank(){if(!requireAdminUnlocked())return;const blob=new Blob([JSON.stringify({type:'pmma-question-bank',version:APP_VERSION,exportedAt:new Date().toISOString(),questions:bankAll()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`PMMA-2026-banco-questoes-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+}
+persist();
 
-// ---------- Backup completo ----------
-function exportBackup(){const blob=new Blob([JSON.stringify({type:'pmma-full-backup',version:APP_VERSION,exportedAt:new Date().toISOString(),state},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`PMMA-2026-BACKUP-COMPLETO-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-async function importBackup(file){if(!(await ensureAdminAccess()))return;try{const data=JSON.parse(await file.text());if(!data.state)throw new Error();if(!confirm('Importar este backup substituirá o banco de questões, desempenho, histórico e sessão atuais. Continuar?'))return;const incoming={qstats:{},history:[],session:null,bank:initialBank,...data.state};incoming.bank=(incoming.bank||initialBank).map(normalizeStoredQuestion);state=incoming;refreshBankCache();save();refreshFilterOptions();bankPage=1;renderAll();notify('Backup completo importado.')}catch(e){alert('Não foi possível importar esse arquivo de backup.')}}
+function notify(text){
+  toast.textContent=text;
+  toast.classList.add('show');
+  clearTimeout(notify.t);
+  notify.t=setTimeout(()=>toast.classList.remove('show'),1800);
+}
 
-function renderAll(){renderAvailable();renderHistory();renderSession();renderPerformance();renderBankMetrics()}
+function isAnswered(i){
+  return Object.prototype.hasOwnProperty.call(state.answers,String(i)) || Object.prototype.hasOwnProperty.call(state.answers,i);
+}
 
-// Events
-$('#fDiscipline').onchange=()=>{fillSelect($('#fTopic'),topicsFor($('#fDiscipline').value),'Todos os assuntos');renderAvailable()};['#fTopic','#fDifficulty','#fOrigin','#fStatus','#fCount','#fMode'].forEach(s=>$(s).onchange=renderAvailable);$('#startBtn').onclick=()=>startSession();$('#wrongQuick').onclick=()=>{$('#fStatus').value='wrong';renderAvailable();startSession('wrong')};$('#weakQuick').onclick=()=>{$('#fStatus').value='weak';renderAvailable();startSession('weak')};$('#finalBtn').onclick=finalize;$('#newSessionBtn').onclick=newSession;$('#restartSessionBtn').onclick=restartCurrent;
-$('#exportBtn').onclick=exportBackup;$('#importBackupBtn').onclick=()=>$('#importBackupFile').click();$('#importBackupFile').onchange=e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=''};
-$('#importQuestionsBtn').onclick=()=>$('#importQuestionsFile').click();$('#importQuestionsFile').onchange=e=>{if(e.target.files[0])importQuestions(e.target.files[0]);e.target.value=''};$('#exportBankBtn').onclick=exportQuestionBank;
-$('#changePinBtn').onclick=changeAdminPin;$('#lockBankBtn').onclick=lockAdmin;
-try{const t=localStorage.getItem(THEME_KEY);if(t)document.documentElement.dataset.theme=t}catch(e){}$('#themeBtn').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem(THEME_KEY,n)}catch(e){}};
-document.querySelectorAll('.view-tab').forEach(b=>b.onclick=()=>setView(b.dataset.view));$('#pDiscipline').onchange=()=>{fillSelect($('#pTopic'),topicsFor($('#pDiscipline').value),'Todos os assuntos');renderPerformance()};['#pTopic','#pDifficulty','#pOrigin','#pGroup'].forEach(x=>$(x).onchange=renderPerformance);
-['#bDiscipline','#bOrigin','#bStatus'].forEach(x=>$(x).onchange=()=>{bankPage=1;renderBank()});$('#bSearch').oninput=()=>{bankPage=1;renderBank()};$('#bankPrev').onclick=()=>{bankPage--;renderBank()};$('#bankNext').onclick=()=>{bankPage++;renderBank()};
-$('#closeEditBtn').onclick=closeEdit;$('#cancelEditBtn').onclick=closeEdit;$('#saveEditBtn').onclick=saveEdit;$('#editModal').onclick=e=>{if(e.target===$('#editModal'))closeEdit()};
+function answerAt(i){
+  return state.answers[i];
+}
 
-initFilters();initPerformanceFilters();initBankFilters();renderAll();
-(function runCompatCheck(){
-  var el=document.getElementById('compatStatus');
-  if(!el)return;
-  var storage='OK';
-  try{var k='pmma-compat-probe';localStorage.setItem(k,'1');localStorage.removeItem(k)}catch(e){storage='INDISPONÍVEL'}
-  var protocol=(location.protocol||'').replace(':','').toUpperCase()||'DESCONHECIDO';
-  var count=Array.isArray(state.bank)?state.bank.length:0;
-  var secure=(location.protocol==='https:')?'HTTPS OK':(location.protocol==='http:'?'HTTP OK':'ARQUIVO LOCAL');
-  el.innerHTML='✅ JavaScript OK &nbsp;•&nbsp; '+secure+' &nbsp;•&nbsp; armazenamento: '+storage+' &nbsp;•&nbsp; banco carregado: <b>'+count+' questões</b>';
-})();
-</script></body></html>
+function answeredCount(){
+  return Object.keys(state.answers).length;
+}
+
+function stats(){
+  const current=activeQuiz();
+  let correct=0,errors=0,blanks=0;
+  current.forEach((item,i)=>{
+    if(!isAnswered(i)) return;
+    const ans=answerAt(i);
+    if(ans===null) blanks++;
+    else if(ans===item.a) correct++;
+    else errors++;
+  });
+  return {correct,errors,blanks,answered:answeredCount(),liquid:correct-errors};
+}
+
+function wrongIndexes(){
+  return activeQuiz().map((item,i)=>{
+    if(!isAnswered(i)) return null;
+    const ans=answerAt(i);
+    return ans!==null&&ans!==item.a?i:null;
+  }).filter(v=>v!==null);
+}
+
+function blankIndexes(){
+  return activeQuiz().map((item,i)=>isAnswered(i)&&answerAt(i)===null?i:null).filter(v=>v!==null);
+}
+
+function reviewIndexes(){
+  return [...new Set([...wrongIndexes(),...blankIndexes()])].sort((a,b)=>a-b);
+}
+
+function categoryStats(){
+  const map=new Map();
+  activeQuiz().forEach((item,i)=>{
+    const cat=(item.cat||'Sem categoria').trim()||'Sem categoria';
+    if(!map.has(cat)) map.set(cat,{name:cat,total:0,correct:0,errors:0,blanks:0});
+    const row=map.get(cat);
+    row.total++;
+    if(!isAnswered(i)) return;
+    const ans=answerAt(i);
+    if(ans===null) row.blanks++;
+    else if(ans===item.a) row.correct++;
+    else row.errors++;
+  });
+  return [...map.values()];
+}
+
+function formatDate(value){
+  if(!value) return '';
+  try{
+    return new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'}).format(new Date(value));
+  }catch(e){return new Date(value).toLocaleString('pt-BR')}
+}
+
+function modeCopy(){
+  if(state.mode==='exam'){
+    return {
+      help:'Modo Prova: nenhuma correção aparece durante a resolução. Você pode alterar respostas e usar EM BRANCO; o gabarito só é liberado ao finalizar.',
+      intro:`Marque CERTO, ERRADO ou EM BRANCO. Você pode alterar as respostas até finalizar as ${TOTAL} questões.`,
+      rule:'Modo Prova: +1 por acerto, −1 por erro e 0 em branco. O gabarito e os comentários ficam ocultos até o resultado final.'
+    };
+  }
+  return {
+    help:'Modo Estudo: cada resposta é corrigida imediatamente e o fundamento/comentário aparece na hora.',
+    intro:`Marque CERTO ou ERRADO. Cada item será bloqueado e corrigido imediatamente.`,
+    rule:'Modo Estudo: julgue os itens segundo a fonte indicada. A correção, o fundamento e o comentário aparecem logo após cada resposta.'
+  };
+}
+
+function setupPage(){
+  const copy=modeCopy();
+  document.title=`${CONFIG.appTitle} • ${CONFIG.topic} • ${CONFIG.subtitle}`;
+  $('#brandTitle').textContent=CONFIG.appTitle;
+  $('#brandSubtitle').textContent=[CONFIG.topic,CONFIG.subtitle].filter(Boolean).join(' • ');
+  $('#eyebrow').textContent=[CONFIG.source,CONFIG.standard].filter(Boolean).join(' • ');
+  $('#topicTitle').textContent=CONFIG.topic;
+  $('#lead').textContent=CONFIG.description;
+  $('#ruleText').textContent=copy.rule;
+  $('#modeHelp').textContent=copy.help;
+  $('#quizIntro').textContent=copy.intro;
+  $('#footerText').textContent=`Material de estudo • ${CONFIG.appTitle} • ${CONFIG.source} • ${CONFIG.subtitle}`;
+  const md=$('#metaDescription'); if(md) md.content=CONFIG.description;
+  $('#studyModeBtn').classList.toggle('active',state.mode==='study');
+  $('#examModeBtn').classList.toggle('active',state.mode==='exam');
+}
+
+function feedbackHtml(item,ans){
+  const blank=ans===null;
+  const ok=!blank&&ans===item.a;
+  const gabarito=item.a?'CERTO':'ERRADO';
+  const head=blank?'— EM BRANCO':ok?'✓ ACERTOU':'✕ ERROU';
+  return {
+    className:blank?'blank':ok?'ok':'no',
+    html:`<div class="feedback-head">${head}</div>
+      <div class="feedback-body">
+        <p class="gabarito"><b>Gabarito:</b> ${gabarito}</p>
+        <div class="legal-title">Fundamento da apostila — ${item.ref||'fonte indicada'}</div>
+        <blockquote class="legal-quote">${item.law||''}</blockquote>
+        ${item.comment?`<div class="comment-title">Comentário da apostila</div>
+        <p class="comment">${item.comment}</p>`:''}
+      </div>`
+  };
+}
+
+function resultHtml(){
+  const s=stats();
+  const p=TOTAL?Math.round(s.correct/TOTAL*100):0;
+  const pass=p>=CONFIG.passPercent;
+  const review=reviewIndexes();
+  const when=formatDate(state.finalizedAt);
+  const category=categoryStats().map(row=>{
+    const cp=row.total?Math.round(row.correct/row.total*100):0;
+    const blankText=row.blanks?` • ${row.blanks} em branco`:'';
+    return `<div class="category-card"><strong>${row.name}</strong><span>${row.correct}/${row.total} (${cp}%)</span><small>${row.errors} erro${row.errors===1?'':'s'}${blankText}</small></div>`;
+  }).join('');
+  const reviewText=review.length
+    ?`<p class="review-line"><b>Itens para revisão:</b> ${review.map(i=>String(i+1).padStart(2,'0')).join(', ')}.</p>`
+    :'<p class="review-line">Desempenho integral: nenhum item a revisar.</p>';
+  const blankText=state.mode==='exam'?` e ${s.blanks} em branco`:'';
+  const modeLabel=state.mode==='exam'?'Modo Prova':'Modo Estudo';
+  const title=pass?'MISSÃO CUMPRIDA':'MISSÃO NÃO CONCLUÍDA';
+  const body=`<div class="result-meta"><span class="meta-pill">Tentativa ${state.attemptNo}</span><span class="meta-pill">${modeLabel}</span>${when?`<span class="meta-pill">${when}</span>`:''}</div>
+    <p>Resultado: ${s.correct} acertos, ${s.errors} erros${blankText} em ${TOTAL} questões (${p}%). Meta: ${CONFIG.passPercent}%.</p>
+    ${CONFIG.cebraspeScore?`<p class="review-line"><b>Pontuação líquida CEBRASPE:</b> ${s.correct} − ${s.errors} = <b>${s.liquid}</b>${state.mode==='exam'?' (itens em branco = 0)':''}.</p>`:''}
+    ${reviewText}
+    <div class="category-title">Desempenho por assunto</div><div class="category-grid">${category}</div>`;
+  return {pass,title,body};
+}
+
+function render(){
+  setupPage();
+  if(TOTAL===0){
+    quizList.innerHTML='<div class="template-note">Nenhuma questão cadastrada neste arquivo.</div>';
+    $('#answeredLabel').textContent='0/0';
+    $('#waitingText').textContent='Adicione questões ao bloco quizData.';
+    return;
+  }
+
+  const currentQuiz=activeQuiz();
+  quizList.innerHTML=currentQuiz.map((item,i)=>{
+    const done=isAnswered(i);
+    const ans=answerAt(i);
+    const showFeedback=done&&(state.mode==='study'||state.finalized);
+    const fb=showFeedback?feedbackHtml(item,ans):{className:'',html:''};
+    const locked=state.finalized||(done&&(state.mode==='study'||state.retryOnly));
+    const blankBtn=state.mode==='exam'?`<button class="answer-btn ${done&&ans===null?'blank-selected':''}" data-v="blank" ${locked?'disabled':''}>EM BRANCO</button>`:'';
+    return `<article class="quiz-item ${done?'answered':''}" data-i="${i}">
+      <div class="quiz-q">
+        <span class="num">${String(i+1).padStart(2,'0')}</span>
+        <p>${item.q}</p>
+      </div>
+      <div class="actions">
+        <button class="answer-btn ${done&&ans===true?'selected':''}" data-v="true" ${locked?'disabled':''}>CERTO</button>
+        <button class="answer-btn ${done&&ans===false?'selected':''}" data-v="false" ${locked?'disabled':''}>ERRADO</button>
+        ${blankBtn}
+      </div>
+      <div class="feedback ${showFeedback?'show':''} ${fb.className}">${fb.html}</div>
+    </article>`;
+  }).join('');
+
+  document.querySelectorAll('.answer-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    const i=Number(btn.closest('.quiz-item').dataset.i);
+    if(state.finalized) return;
+    if((state.mode==='study'||state.retryOnly)&&isAnswered(i)) return;
+    const raw=btn.dataset.v;
+    state.answers[i]=raw==='blank'?null:raw==='true';
+    state.finalized=false;
+    state.finalizedAt=null;
+    persist();
+    if(state.mode==='study'){
+      const ok=state.answers[i]===currentQuiz[i].a;
+      render();
+      notify(ok?'Resposta correta.':'Resposta incorreta.');
+    }else{
+      render();
+    }
+  }));
+
+  const answered=answeredCount();
+  const pct=TOTAL?answered/TOTAL*100:0;
+  $('#answeredLabel').textContent=`${answered}/${TOTAL}`;
+  $('#progressBar').style.width=pct+'%';
+  $('#statusText').textContent=answered===0
+    ?`Tentativa ${state.attemptNo}: nenhuma questão respondida.`
+    :answered<TOTAL
+      ?`Tentativa ${state.attemptNo}: ${answered} de ${TOTAL} questões respondidas.`
+      :`Tentativa ${state.attemptNo}: todas as questões foram marcadas.`;
+
+  const ready=answered===TOTAL&&!state.finalized;
+  $('#finalBtn').classList.toggle('show',ready);
+  $('#waitingText').style.display=ready||state.finalized?'none':'block';
+  if(!ready&&!state.finalized){
+    const remaining=TOTAL-answered;
+    $('#waitingText').textContent=state.mode==='exam'
+      ?`Marque uma opção nas ${remaining} questão${remaining===1?'':'ões'} restante${remaining===1?'':'s'} (CERTO, ERRADO ou EM BRANCO).`
+      :`Responda ${remaining} questão${remaining===1?'':'ões'} para liberar o resultado final.`;
+  }
+
+  const box=$('#resultBox');
+  const finalActions=$('#finalActions');
+  if(state.finalized){
+    const result=resultHtml();
+    box.className=`result show ${result.pass?'pass':'fail'}`;
+    box.innerHTML=`<strong>${result.title}</strong>${result.body}`;
+    finalActions.style.display='flex';
+    const review=reviewIndexes();
+    $('#retryWrongBtn').style.display=review.length?'inline-flex':'none';
+    $('#retryWrongBtn').textContent=state.mode==='exam'&&blankIndexes().length?'Refazer erros e brancos':'Refazer somente as erradas';
+  }else{
+    box.className='result';
+    box.innerHTML='';
+    finalActions.style.display='none';
+  }
+}
+
+function resetAll(){
+  if(answeredCount()>0&&!confirm('Deseja apagar TODAS as respostas, embaralhar as questões e iniciar uma nova tentativa?')) return;
+  const previousOrder=Array.isArray(state.order)?[...state.order]:[];
+  state={
+    answers:{},
+    finalized:false,
+    order:makeShuffledOrder(previousOrder),
+    mode:state.mode,
+    attemptNo:(state.attemptNo||1)+1,
+    finalizedAt:null,
+    retryOnly:false
+  };
+  persist();
+  quizList.innerHTML='';
+  render();
+  window.scrollTo({top:0,behavior:'auto'});
+}
+
+function switchMode(nextMode){
+  if(nextMode===state.mode) return;
+  const hasProgress=answeredCount()>0||state.finalized;
+  if(hasProgress&&!confirm('Alterar o modo apagará as respostas desta tentativa. Deseja continuar?')) return;
+  const previousOrder=[...state.order];
+  state={
+    answers:{},
+    finalized:false,
+    order:hasProgress?makeShuffledOrder(previousOrder):previousOrder,
+    mode:nextMode,
+    attemptNo:hasProgress?(state.attemptNo||1)+1:(state.attemptNo||1),
+    finalizedAt:null,
+    retryOnly:false
+  };
+  persist();
+  render();
+  notify(nextMode==='exam'?'Modo Prova ativado.':'Modo Estudo ativado.');
+}
+
+$('#studyModeBtn').addEventListener('click',()=>switchMode('study'));
+$('#examModeBtn').addEventListener('click',()=>switchMode('exam'));
+
+$('#finalBtn').addEventListener('click',()=>{
+  if(answeredCount()!==TOTAL) return;
+  state.finalized=true;
+  state.retryOnly=false;
+  state.finalizedAt=new Date().toISOString();
+  persist();
+  render();
+  $('#resultBox').scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+$('#resetBtn').addEventListener('click',resetAll);
+$('#resetBtn2').addEventListener('click',resetAll);
+
+$('#retryWrongBtn').addEventListener('click',()=>{
+  const review=reviewIndexes();
+  if(!review.length) return;
+  const keep={};
+  for(let i=0;i<TOTAL;i++){
+    if(!review.includes(i)&&isAnswered(i)) keep[i]=answerAt(i);
+  }
+  state={...state,answers:keep,finalized:false,finalizedAt:null,retryOnly:true};
+  persist();
+  render();
+  const first=review[0];
+  const el=document.querySelector(`.quiz-item[data-i="${first}"]`);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+  notify(state.mode==='exam'?'Erros e itens em branco liberados.':'Questões erradas liberadas para nova tentativa.');
+});
+
+const themeKey='pmma-quiz-theme';
+try{
+  const savedTheme=localStorage.getItem(themeKey);
+  if(savedTheme) document.documentElement.dataset.theme=savedTheme;
+}catch(e){}
+
+$('#themeBtn').addEventListener('click',()=>{
+  const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=next;
+  try{localStorage.setItem(themeKey,next)}catch(e){}
+});
+
+render();
+
+</script>
+</body>
+</html>
